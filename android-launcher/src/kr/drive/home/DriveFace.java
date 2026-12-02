@@ -44,6 +44,7 @@ final class DriveFace {
     private Wallpaper selectedWallpaper;
     private final FaceLayout.Box deviceBox, modeBox, nameBox, narrativeBox, weatherBox, tempBox;
     private Boolean profileVisible;
+    private final TextView performance;
 
     DriveFace(Activity activity, final Runnable refreshClock, Runnable projection, Runnable apDetails, final Runnable refreshAp, Runnable nemesis, Runnable home) {
         this.activity = activity;
@@ -71,6 +72,13 @@ final class DriveFace {
         canvas = new FrameLayout(activity);
         root.addView(canvas,new FrameLayout.LayoutParams(px(1280),px(456),Gravity.CENTER));
         activity.setContentView(root);
+        performance = new TextView(activity);
+        performance.setTypeface(korean); performance.setTextColor(Color.WHITE); performance.setBackgroundColor(Color.BLACK);
+        performance.setTextSize(TypedValue.COMPLEX_UNIT_PX, Math.max(12, px(16)));
+        performance.setIncludeFontPadding(false); performance.setPadding(px(3), px(2), px(3), px(2));
+        performance.setVisibility(View.GONE);
+        FrameLayout.LayoutParams overlay = new FrameLayout.LayoutParams(-2, -2, Gravity.RIGHT | Gravity.BOTTOM);
+        root.addView(performance, overlay);
         ImageView scene = image("home_chrome");
         scene.setScaleType(ImageView.ScaleType.FIT_XY); place(scene,0,0,1280,456);
 
@@ -173,11 +181,23 @@ final class DriveFace {
         action("기본 홈 돌아가기","#home-button",home);
     }
 
+    void labs(final Runnable open) {
+        profile.setFocusable(true);
+        profile.setOnLongClickListener(new View.OnLongClickListener() {
+            public boolean onLongClick(View view) { open.run(); return true; }
+        });
+    }
+
+    void performance(String text) {
+        performance.setText(text == null ? "" : text);
+        performance.setVisibility(text == null ? View.GONE : View.VISIBLE);
+    }
+
     void apStatus(ApStatus.State state) {
         String tone;
         switch (state) {
             case READY: tone = "healthy"; break;
-            case REPLUG: tone = "pending"; break;
+            case IDLE: case REPLUG: tone = "pending"; break;
             case WAITING: case UNKNOWN: tone = "unknown"; break;
             default: tone = "error";
         }
@@ -232,7 +252,7 @@ final class DriveFace {
             place(clockTarget,show ? box("#clock-menu-trigger") : design.withoutProfile("#clock-menu-trigger"));
             profileVisible = show;
         }
-        profile.setText(title); greeting.setText(hello); clock.setText(hhmm); period.setText(ampm); date.setText(day);
+        profile.setText(title); profile.setContentDescription(title + ". 길게 눌러 실험실 열기"); greeting.setText(hello); clock.setText(hhmm); period.setText(ampm); date.setText(day);
         period.setVisibility(ampm.isEmpty() ? View.INVISIBLE : View.VISIBLE);
         String clockDescription = ampm.isEmpty() ? hhmm : ampm + " " + hhmm;
         clockTarget.setContentDescription(clockDescription + ". 길게 눌러 런처 메뉴 열기");

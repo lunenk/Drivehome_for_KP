@@ -10,18 +10,21 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
+import java.io.InputStream;
+import java.io.ByteArrayOutputStream;
 
 /**
- * Read-only Wi-Fi status for the AP icon. Dongle AP: the boot-local word the DL3 NEMESIS USB hotspot service
- * publishes. Stock AP (1.1.0-beta1, Claude, 2026-11-29): the built-in chip (SDIO, or HMG-API's marker) and
+ * Read-only Wi-Fi status for the AP icon. Dongle AP: live KP 1.8.2 observations. Stock AP (1.1.0-beta1, Claude, 2026-11-29): the built-in chip (SDIO, or HMG-API's marker) and
  * Android's own hotspot switch. The owner picks which in the launcher menu; a wrong pick only shows a hint.
  */
 final class ApStatus {
     enum State {
-        READY("정상", "Wi-Fi가 켜져 있습니다."),
+        READY("정상", "모든 연결이 정상입니다."),
+        IDLE("기기 연결 대기", "AP 서비스는 정상이지만 기기가 연결되지 않았습니다."),
         WAITING("준비 중", "Wi-Fi를 켜는 중입니다."),
         REPLUG("다시 꽂기 필요", "무선랜카드를 뽑았다가 다시 꽂아야 합니다."),
         UNRECOGNIZED("인식 안 됨", "Wi-Fi 장치를 찾지 못했습니다."),
@@ -39,18 +42,17 @@ final class ApStatus {
         String description() { return description; }
     }
 
-    /** One reading of the property. reason is the service's fixed word (hotspot 1.5.16+), or "" (1.5.12.1). */
+    /** One live observation; fixed reason words never include device identifiers. */
     static final class Report {
         final State state;
         final String reason;
-        final boolean silent;   // no readable report, or a running service stopped writing for 90 s
+        final boolean silent;
         Report(State state, String reason, boolean silent) {
             this.state = state; this.reason = reason; this.silent = silent;
         }
     }
 
-    private static final String PROPERTY = "sys.kp.dl3_ap_state";
-    private static final long FRESH_SECONDS = 90;
+    private static final String BOOT_ID = "/proc/sys/kernel/random/boot_id";
     /** The built-in chip shows on SDIO once powered; HMG-API remembers one it has seen. */
     private static final String SDIO = "/sys/bus/sdio/devices", CHIP_SEEN = "/data/hmgapi/public/wifi-chip";
     /** HMG-API brings the stock projection AP up once Android's Wi-Fi service is there: give it this long after boot. */
@@ -60,38 +62,33 @@ final class ApStatus {
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Context context;
     private final Runnable changed;
-    private final Method readProperty;
+    private final String probe;
+    private Thread worker;
+    private int generation;
     private Report report = NONE;
     private boolean started;
 
     ApStatus(Context context, Runnable changed) {
         this.context = context;
         this.changed = changed;
-        Method getter = null;
-        try {
-            getter = Class.forName("android.os.SystemProperties").getMethod("get", String.class);
-        } catch (Exception | LinkageError ignored) { /* no compatible property reader */ }
-        readProperty = getter;
+        String script = "";
+        try (InputStream in = context.getAssets().open("kp-status.sh")) {
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            byte[] buf = new byte[4096];
+            for (int n; (n = in.read(buf)) > 0;) bytes.write(buf, 0, n);
+            script = bytes.toString("UTF-8");
+        } catch (IOException ignored) { }
+        probe = script;
     }
 
     private static SharedPreferences settings(Context context) {
         return context.getSharedPreferences("home_ui", Context.MODE_PRIVATE);
     }
 
-    /** The launcher menu's choice: false the USB dongle's AP, true the built-in Wi-Fi's. Not chosen yet: the built-in one
-     *  if its chip shows and the dongle's AP service isn't reporting (1.1.0-beta.2: a dongle car may have the chip too). */
+    /** Preserve an explicit choice; default to KP dongle monitoring in this variant. */
     static boolean stockSource(Context context) {
         SharedPreferences p = settings(context);
-        return p.contains(SOURCE) ? p.getBoolean(SOURCE, false) : chipSeen() && !dongleReporting();
-    }
-
-    private static boolean dongleReporting() {
-        try {
-            Object raw = Class.forName("android.os.SystemProperties").getMethod("get", String.class).invoke(null, PROPERTY);
-            return raw instanceof String && !((String) raw).trim().isEmpty();
-        } catch (Exception | LinkageError ignored) {
-            return false;   // unreadable: the chip decides, as before
-        }
+        return p.getBoolean(SOURCE, false); // KP variant defaults to the KP dongle, even if an SDIO chip exists.
     }
 
     static boolean saveStockSource(Context context, boolean stock) {
@@ -101,8 +98,8 @@ final class ApStatus {
     /** Read again now, after the source changed. */
     void refresh() {
         if (!started) return;
-        main.removeCallbacks(poll);
-        poll.run();
+        stop();
+        start();
     }
 
     State state() { return report.state; }
@@ -111,80 +108,95 @@ final class ApStatus {
     void start() {
         if (started) return;
         started = true;
+        publish(NONE);
         poll.run();
     }
 
     void stop() {
         started = false;
+        generation++;
+        if (worker != null) worker.interrupt();
         main.removeCallbacks(poll);
     }
 
     private final Runnable poll = new Runnable() {
         public void run() {
             if (!started) return;
-            long now = SystemClock.elapsedRealtime() / 1000L;
-            Report next;
+            final int token = generation;
             if (stockSource(context)) {
-                next = stock(chipSeen(), stockApOn(), now);
-            } else {
-                String raw = "";
-                if (readProperty != null) {
-                    try {
-                        raw = (String) readProperty.invoke(null, PROPERTY);
-                    } catch (Exception | LinkageError ignored) { /* ordinary app cannot read on this firmware */ }
-                }
-                next = read(raw, now);
+                publish(stock(chipSeen(), stockApOn(), SystemClock.elapsedRealtime() / 1000L));
+                main.postDelayed(this, 3000L);
+                return;
             }
-            State before = report.state;
-            report = next;
-            if (next.state != before) changed.run();
-            if (started) main.postDelayed(this, 3000L);
+            worker = new Thread("drive-home-kp-status") {
+                public void run() {
+                    final String raw = probe.isEmpty() ? "" : RootCommand.run(probe, 4000L);
+                    final Report next = readKp(raw, readBoot(), SystemClock.elapsedRealtime() / 1000L);
+                    main.post(new Runnable() {
+                        public void run() {
+                            if (!started || token != generation) return;
+                            publish(next);
+                            main.postDelayed(poll, 3000L);
+                        }
+                    });
+                }
+            };
+            worker.start();
         }
     };
 
-    static State parse(String raw, long nowSeconds) { return read(raw, nowSeconds).state; }
+    private void publish(Report next) { report = next; changed.run(); }
 
-    static Report read(String raw, long nowSeconds) {
-        if (raw == null || raw.length() > 91 || nowSeconds < 0) return NONE;
-        int space = raw.indexOf(' ');
-        if (space <= 0 || space > 18) return NONE;
-        long stamp = 0;
-        for (int i = 0; i < space; i++) {
-            char digit = raw.charAt(i);
-            if (digit < '0' || digit > '9') return NONE;
-            stamp = stamp * 10 + (digit - '0');
-        }
-        String rest = raw.substring(space + 1), reason = "";
-        int second = rest.indexOf(' ');
-        if (second >= 0) {
-            reason = rest.substring(second + 1);
-            rest = rest.substring(0, second);
-            if (!word(reason)) return NONE;
-        }
-        State state;
-        switch (rest) {
-            case "ready": state = State.READY; break;
-            case "waiting": state = State.WAITING; break;
-            case "replug": state = State.REPLUG; break;
-            case "unrecognized": state = State.UNRECOGNIZED; break;
-            case "driver": state = State.DRIVER; break;
-            case "stopped": state = State.STOPPED; break;
-            case "failed": state = State.FAILED; break;
-            default: return NONE;
-        }
-        if (stamp > nowSeconds) return NONE;
-        // The service's last word on exit stays true; a running service writes again within 60 s.
-        if (state != State.STOPPED && nowSeconds - stamp > FRESH_SECONDS) return new Report(State.UNKNOWN, "", true);
-        return new Report(state, reason, false);
+    private static String readBoot() {
+        try (BufferedReader in = new BufferedReader(new FileReader(BOOT_ID))) { return in.readLine(); }
+        catch (IOException e) { return ""; }
     }
 
-    private static boolean word(String s) {
-        if (s.isEmpty()) return false;
-        for (int i = 0; i < s.length(); i++) {
-            char c = s.charAt(i);
-            if (!(c >= 'a' && c <= 'z') && c != '-') return false;
+    static Report readKp(String raw, String boot, long now) {
+        if (raw == null || raw.length() > 16384) return NONE;
+        Map<String, String> f = new HashMap<>();
+        for (String line : raw.split("\n")) {
+            int eq = line.indexOf('=');
+            if (eq > 0) f.put(line.substring(0, eq), line.substring(eq + 1));
         }
-        return true;
+        if ("no".equals(f.get("installed"))) return new Report(State.UNKNOWN, "kp-missing", false);
+        if (boot == null || boot.isEmpty() || !boot.equals(f.get("boot")) || !"yes".equals(f.get("complete"))) return NONE;
+        try {
+            long stamp = Long.parseLong(f.get("stamp"));
+            if (stamp < 0 || stamp > now || now - stamp > 10) return NONE;
+        } catch (Exception e) { return NONE; }
+        boolean service = "yes".equals(f.get("service"));
+        boolean ap = "yes".equals(f.get("ap"));
+        // A current projection wins even when the dongle is off (e.g. wired CP).
+        if ("yes".equals(f.get("cp")) || (service && ap && "yes".equals(f.get("aa"))))
+            return new Report(State.READY, "kp-connected", false);
+        if (!service) return new Report(State.STOPPED, "kp-stopped", false);
+        if (!"yes".equals(f.get("enabled"))) return new Report(State.UNKNOWN, "kp-off", false);
+        String dg = f.get("dongle");
+        if (dg == null) return NONE;
+        if ("yes".equals(f.get("recovering"))) return new Report(State.WAITING, "kp-recovering", false);
+        if ("yes".equals(f.get("replug"))) return new Report(State.REPLUG,
+                "yes".equals(f.get("present")) ? "kp-remove" : "kp-insert", false);
+        if ("up".equals(dg) || "ok".equals(dg)) {
+            if (!"yes".equals(f.get("bound"))) {
+                if ("yes".equals(f.get("present"))) return new Report(State.WAITING, "kp-binding", false);
+                return new Report("yes".equals(f.get("seen_before")) ? State.REPLUG : State.UNRECOGNIZED,
+                        "yes".equals(f.get("seen_before")) ? "kp-insert" : "kp-absent", false);
+            }
+            if (ap && "yes".equals(f.get("dhcp"))) return new Report(State.IDLE, "kp-idle", false);
+            return new Report(ap ? State.FAILED : State.WAITING, ap ? "kp-dhcp" : "kp-start", false);
+        }
+        if ("bootwait".equals(dg) || "wait".equals(dg)) return new Report(State.WAITING, "kp-start", false);
+        if ("nodongle".equals(dg) || "plugto".equals(dg)) return new Report(State.UNRECOGNIZED, "kp-absent", false);
+        if ("noap".equals(dg)) return new Report(State.FAILED, "kp-noap", false);
+        if ("skip".equals(dg) || "chipswap".equals(dg)) return new Report(State.REPLUG, "kp-reboot", false);
+        if ("blocked".equals(dg)) return new Report(State.DRIVER, "kp-blocked", false);
+        if ("notlisted".equals(dg) || "notours".equals(dg)) return new Report(State.UNRECOGNIZED, "kp-unsupported", false);
+        if ("nodrv".equals(dg) || "nosoc".equals(dg) || "failboot".equals(dg) || "nobind".equals(dg))
+            return new Report(State.DRIVER, "kp-driver", false);
+        if ("off".equals(dg)) return new Report(State.UNKNOWN, "kp-off", false);
+        // Unknown/new KP states never turn green or request unsafe automatic recovery.
+        return new Report(State.FAILED, "kp-check", false);
     }
 
     /** The built-in Wi-Fi. apOn null: Android's hotspot switch couldn't be read. */
@@ -214,58 +226,36 @@ final class ApStatus {
 
     /** The tap's line when nothing is wrong. */
     static String ok(Report r) {
-        return r.reason.startsWith("stock") ? "내장 Wi-Fi가 켜져 있습니다. 문제가 없습니다." : "무선랜카드 Wi-Fi가 켜져 있습니다. 문제가 없습니다.";
+        return "모든 연결이 정상입니다.";
     }
 
     /** What the AP icon's tap shows: only what is not right, in plain words with what to do. Empty when all is well. */
     static List<String> problems(Report r, int carplayLinks) {
         List<String> lines = new ArrayList<>();
-        switch (r.state) {
-            case READY:
-                if (carplayLinks == 0 && !r.reason.startsWith("stock")) lines.add("Wi-Fi는 켜져 있지만 무선 CarPlay로 연결된 아이폰이 없습니다.");
-                break;
-            case UNKNOWN:
-                if (r.reason.startsWith("stock")) lines.add(reason(r));
-                else if (r.silent) lines.add("Wi-Fi 서비스가 응답하지 않습니다. 차량을 다시 시작해 주세요.");
-                else {
-                    lines.add("무선랜카드 Wi-Fi 서비스가 상태를 알려 주지 않습니다.");
-                    lines.add("내장 Wi-Fi를 쓰는 차량이면 시계를 길게 눌러 ‘Wi-Fi 표시’를 ‘순정 AP’로 바꿔 주세요.");
-                }
-                break;
-            case STOPPED:
-                lines.add("exit".equals(r.reason) || r.reason.isEmpty() ? "Wi-Fi 서비스가 멈췄습니다. 차량을 다시 시작해 주세요." : "Wi-Fi 서비스가 멈췄습니다. " + reason(r));
-                break;
-            default:
-                lines.add(reason(r));
-        }
-        if (r.reason.equals("stock-none")) lines.add("무선랜카드를 쓰는 차량이면 시계를 길게 눌러 ‘Wi-Fi 표시’를 ‘동글 AP’로 바꿔 주세요.");
+        if (carplayLinks > 0 || "kp-connected".equals(r.reason)) return lines;
+        if (r.state == State.IDLE || r.state == State.READY) lines.add("AP 서비스는 정상이지만 기기가 연결되지 않았습니다.");
+        else lines.add(reason(r));
         return lines;
     }
 
     private static String reason(Report r) {
         switch (r.reason) {
-            case "boot": return "Wi-Fi 서비스를 시작하는 중입니다. 잠시 기다려 주세요.";
-            case "usb": return "무선랜카드를 확인하는 중입니다. 잠시 기다려 주세요.";
-            case "start": return r.state == State.WAITING ? "Wi-Fi를 켜는 중입니다. 잠시 기다려 주세요."
-                    : "Wi-Fi를 여러 번 켜지 못했습니다. 무선랜카드를 뽑았다가 다시 꽂아 주세요.";
-            case "accoff": return "시동이 꺼져서 Wi-Fi를 껐습니다.";
-            case "acc": return "시동이 켜지기를 기다리는 중입니다.";
-            case "none": return "무선랜카드가 인식되지 않았습니다. 무선랜카드(AX900mini)를 꽂아 주세요.";
-            case "ax-held": return "무선랜카드를 뽑았다가 다시 꽂아 주세요.";
-            case "ax-out": return "무선랜카드를 뽑고 잠시 기다려 주세요.";
-            case "ax-back": return "무선랜카드가 빠진 것을 확인했습니다. 이제 다시 꽂아 주세요.";
-            case "held": return "무선랜카드 드라이버를 불러오지 못했습니다. 차량을 다시 시작해 주세요.";
-            case "integrity": return "Wi-Fi 서비스 파일이 손상됐습니다. DL3 Wireless LAN AP를 다시 설치해 주세요.";
-            case "refused": return "차량이 무선랜카드 드라이버를 받아들이지 않았습니다. 지원하는 무선랜카드(AX900mini)인지 확인해 주세요.";
-            case "kernel": return "이 내비게이션 시스템은 지원하지 않습니다.";
-            case "firmware": return "이 내비게이션 펌웨어는 지원하지 않습니다.";
-            case "multi": return "무선랜카드가 2개 이상 꽂혀 있습니다. 1개만 꽂아 주세요.";
-            case "port": return "다른 장치가 Wi-Fi 이름을 쓰고 있습니다. 차량을 다시 시작해 주세요.";
-            case "hostapd": return "Wi-Fi를 켜지 못했습니다. 무선랜카드를 뽑았다가 다시 꽂아 주세요.";
-            case "dhcp": return "폰에 주소를 나눠 주는 기능이 멈췄습니다. 차량을 다시 시작해 주세요.";
-            case "conf": return "Wi-Fi 설정을 적용하지 못했습니다. 차량을 다시 시작해 주세요.";
-            case "sync": return "차량의 Wi-Fi 이름과 비밀번호가 바뀌었습니다. 차량을 다시 시작해 주세요.";
-            case "other": return "알 수 없는 문제가 생겼습니다. ‘네메시스’를 눌러 기록을 확인해 주세요.";
+            case "kp-remove": return "동글을 분리해주세요.";
+            case "kp-insert": return "동글을 다시 장착해주세요.";
+            case "kp-absent": return "동글이 감지되지 않았습니다.";
+            case "kp-start": return "동글 AP를 준비하는 중입니다. 잠시 기다려주세요.";
+            case "kp-binding": return "동글을 인식하는 중입니다. 잠시 기다려주세요.";
+            case "kp-recovering": return "동글을 다시 연결하는 중입니다. 잠시 기다려주세요.";
+            case "kp-stopped": return "KP AP 서비스가 멈췄습니다. Korea Projection 상태를 확인해주세요.";
+            case "kp-missing": return "Korea Projection이 설치되지 않았습니다.";
+            case "kp-off": return "Korea Projection에서 동글 사용을 켜주세요.";
+            case "kp-dhcp": return "AP의 주소 할당 서비스가 멈췄습니다. Korea Projection 상태를 확인해주세요.";
+            case "kp-noap": return "동글 AP를 시작하지 못했습니다. Korea Projection 상태를 확인해주세요.";
+            case "kp-reboot": return "동글 설정을 적용하려면 Korea Projection의 안내에 따라 재부팅해주세요.";
+            case "kp-blocked": return "동글 보호 기능이 작동했습니다. Korea Projection 상태를 확인해주세요.";
+            case "kp-unsupported": return "지원하는 동글이 아닙니다. Korea Projection 상태를 확인해주세요.";
+            case "kp-driver": return "동글 드라이버를 사용할 수 없습니다. Korea Projection 상태를 확인해주세요.";
+            case "kp-check": return "동글을 사용할 수 없습니다. Korea Projection 상태를 확인해주세요.";
             case "stock-start": return "내장 Wi-Fi를 켜는 중입니다. 잠시 기다려 주세요.";
             case "stock-find": return "내장 Wi-Fi를 찾는 중입니다. 잠시 기다려 주세요.";
             case "stock-off": return "내장 Wi-Fi가 꺼져 있습니다. 차량을 다시 시작해 주세요.";

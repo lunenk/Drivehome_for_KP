@@ -20,7 +20,7 @@ import java.io.InputStream;
  * root (`service call com.hkmc.factory 82`, through NEMESIS's root channel as HomeChooser does), which
  * closes the stock "동의함" safety screen. Transaction 82 is undocumented and has no known inverse.
  *
- * A start is a new kernel boot (boot_id changed), a screen-on, or a resume from QuickBoot sleep (the gap
+ * A start is a new kernel boot (boot_id changed), or a resume from QuickBoot sleep (the gap
  * between elapsedRealtime and uptimeMillis jumped), or BOOT_COMPLETED. Wakes within 15 s of a call, or
  * while one is waiting for the service, count once. When the factory82
  * package itself is installed, it is left to do the call so the transaction is not sent twice.
@@ -28,7 +28,6 @@ import java.io.InputStream;
 final class StartupNotice {
     private static final String KEY = "auto_dismiss_safety";
     private static final String BOOT = "safety_boot_id";
-    private static final String NEMESIS = "/system/xbin/nemesis";
     static final String PACKAGE_DIR = "/data/nemesis/apps/local.hkmc.factory82";
     static final long RESUME_GAP_MS = 45000L, COOLDOWN_MS = 15000L;
 
@@ -78,26 +77,37 @@ final class StartupNotice {
      * which polls every 200 ms instead of every second and drops the 2 s grace before the first call.
      */
     static String command() {
-        return "[ -d " + PACKAGE_DIR + " ] && { echo 'skip package'; exit 0; }; service call com.hkmc.factory 82";
+        return "[ -d " + PACKAGE_DIR + " ] && { echo 'skip package'; exit 0; }; "
+                + "service call com.hkmc.factory 82 & sender=$!; "
+                + "( sleep 3; kill \"$sender\" 2>/dev/null ) >/dev/null 2>&1 & guard=$!; "
+                + "wait \"$sender\"; result=$?; kill -9 \"$guard\" 2>/dev/null; "
+                + "wait \"$guard\" 2>/dev/null; exit \"$result\"";
     }
 
-    /** Polling step and the waits of factory82's script: the service up to 120 s, boot up to 60 s, a retry's boot up to 30 s. */
-    static final long POLL_MS = 200L, SERVICE_WAIT_MS = 120000L, BOOT_WAIT_MS = 60000L, RETRY_BOOT_WAIT_MS = 30000L;
-    /** The second call: at the old timing (2 s after the first), so a too-early first call costs nothing. */
-    static final long BACKUP_MS = 2000L;
+    static final long POLL_MS = 200L, RETRY_MS = 500L, DEADLINE_MS = 180000L;
+    static final int MAX_ATTEMPTS = 30;
 
-    private static String root(String command) {
-        try {
-            Process p = new ProcessBuilder(NEMESIS, "root", "-c", command).redirectErrorStream(true).start();
-            InputStream in = p.getInputStream();
-            byte[] buf = new byte[512];
-            StringBuilder out = new StringBuilder();
-            for (int n; (n = in.read(buf)) > 0; ) out.append(new String(buf, 0, n, "UTF-8"));
-            p.waitFor();
-            return out.toString();
-        } catch (Exception e) {
-            return "error " + e.getClass().getSimpleName();
+    interface Sender {
+        long now();
+        boolean active();
+        boolean ready();
+        String send();
+        void pause(long ms) throws InterruptedException;
+    }
+
+    /** One bounded startup job. A successful reply ends it immediately; no delayed backup signal. */
+    static String dismiss(Sender sender) throws InterruptedException {
+        long start = sender.now();
+        int attempts = 0;
+        while (sender.active() && sender.now() - start < DEADLINE_MS && attempts < MAX_ATTEMPTS) {
+            if (!sender.ready()) { sender.pause(POLL_MS); continue; }
+            String result = outcome(sender.send());
+            attempts++;
+            if ("parcel-zero".equals(result) || "package".equals(result)) return result;
+            // Includes not-ready, missing service, empty reply, transport error and nonzero Parcel.
+            sender.pause(RETRY_MS);
         }
+        return sender.active() ? "timeout" : "cancelled";
     }
 
     private static boolean bootCompleted() {
@@ -117,31 +127,6 @@ final class StartupNotice {
         } catch (Exception | LinkageError e) {
             return true;   // can't tell from the app: the call's own reply says
         }
-    }
-
-    /** Waits up to maxMs, checking every POLL_MS; true when ready. */
-    private static boolean await(long maxMs, boolean service) {
-        for (long waited = 0; ; waited += POLL_MS) {
-            if (service ? factoryRegistered() : bootCompleted()) return true;
-            if (waited >= maxMs) return false;
-            SystemClock.sleep(POLL_MS);
-        }
-    }
-
-    /**
-     * One start. The factory service throws "Cannot broadcast before boot completed" before Android's boot
-     * completes, so the earliest useful call is right at sys.boot_completed=1: wait for the service and the
-     * boot (200 ms steps), call at once, retry at once after a pre-boot reply, then call once more 2 s later,
-     * which is when beta.3-6 made their only call (factory82's grace), in case the screen wasn't up yet.
-     */
-    private static void dismiss() {
-        if (!await(SERVICE_WAIT_MS, true)) return;
-        await(BOOT_WAIT_MS, false);
-        String result = outcome(root(command()));
-        if ("package".equals(result) || "no-service".equals(result)) return;
-        if ("boot-incomplete".equals(result) && await(RETRY_BOOT_WAIT_MS, false)) root(command());
-        SystemClock.sleep(BACKUP_MS);
-        root(command());
     }
 
     private static String bootId() {
@@ -164,9 +149,15 @@ final class StartupNotice {
         private final Handler handler = new Handler();
         private long sleepMs = -1, lastCall = -COOLDOWN_MS;
         private boolean watching;
-        private volatile boolean busy;
+        private volatile boolean busy, alive;
+        private Thread senderThread;
         private final BroadcastReceiver screenOn = new BroadcastReceiver() {
-            @Override public void onReceive(Context c, Intent i) { start(); }
+            @Override public void onReceive(Context c, Intent i) {
+                // A display toggle during the same drive must not send again after acknowledgement.
+                long now = SystemClock.elapsedRealtime() - SystemClock.uptimeMillis();
+                if (resumed(sleepMs, now)) start();
+                sleepMs = now;
+            }
         };
         private final Runnable tick = new Runnable() {
             @Override public void run() {
@@ -181,6 +172,7 @@ final class StartupNotice {
             if (!enabled(this)) { stopSelf(); return START_NOT_STICKY; }
             if (!watching) {
                 watching = true;
+                alive = true;
                 registerReceiver(screenOn, new IntentFilter(Intent.ACTION_SCREEN_ON));
                 tick.run();
             }
@@ -197,14 +189,28 @@ final class StartupNotice {
             if (!enabled(this) || busy || now - lastCall < COOLDOWN_MS) return;
             lastCall = now;
             busy = true;
-            new Thread("drive-home-safety") {
+            senderThread = new Thread("drive-home-safety") {
                 @Override public void run() {
-                    try { dismiss(); } finally { busy = false; }
+                    try {
+                        dismiss(new Sender() {
+                            public long now() { return SystemClock.elapsedRealtime(); }
+                            public boolean active() { return alive && !Thread.currentThread().isInterrupted() && enabled(Watch.this); }
+                            public boolean ready() { return factoryRegistered() && bootCompleted(); }
+                            public String send() { return RootCommand.run(command(), 4000L); }
+                            public void pause(long ms) throws InterruptedException { Thread.sleep(ms); }
+                        });
+                    } catch (InterruptedException cancelled) { Thread.currentThread().interrupt(); }
+                    finally { busy = false; }
+                    // This sender thread terminates here. Watch only detects the next QuickBoot/screen-on;
+                    // never terminate the launcher process or the OEM factory/navigation service.
                 }
-            }.start();
+            };
+            senderThread.start();
         }
 
         @Override public void onDestroy() {
+            alive = false;
+            if (senderThread != null) senderThread.interrupt();
             if (watching) unregisterReceiver(screenOn);
             handler.removeCallbacksAndMessages(null);
             super.onDestroy();

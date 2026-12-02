@@ -26,6 +26,7 @@ public final class DriveHome extends Activity {
     private PhoneLink links;
     private ProfileName profile;
     private ApStatus ap;
+    private LabsMenu labs;
     private long weatherReceived;
     private final Runnable tick = new Runnable() {
         public void run() { showClock(); handler.postDelayed(this, 60000L - System.currentTimeMillis() % 60000L); }
@@ -68,8 +69,10 @@ public final class DriveHome extends Activity {
                 new Runnable() { public void run() {
                     try { car.startStock(); } catch (RuntimeException e) { toast("5W 기본 홈을 열 수 없습니다."); }
                 }});
-        ap = new ApStatus(this, new Runnable() { public void run() { face.apStatus(ap.state()); } });
+        ap = new ApStatus(this, new Runnable() { public void run() { updateApIcon(); } });
         face.apStatus(ap.state());
+        labs = new LabsMenu(this, face);
+        face.labs(new Runnable() { public void run() { labs.show(); } });
         profile = new ProfileName(this,new Runnable() { public void run() { showClock(); } });
         links = new PhoneLink(this,new Runnable() { public void run() { showProjection(); } });
         nowPlaying = new NowPlayingFeed(this, new NowPlayingFeed.Listener() {
@@ -101,6 +104,11 @@ public final class DriveHome extends Activity {
         PhoneState phone = car.phone(links);
         renderPhone(phone.caption,phone.mode);
         nowPlaying.setPhone(phone.mode, phone.caption);
+        updateApIcon();
+    }
+    private void updateApIcon() {
+        car.readProjection();
+        face.apStatus(car.known && (car.carplay || car.androidAuto) ? ApStatus.State.READY : ap.state());
     }
     void renderPhone(String deviceName, String platform) {
         face.phone(deviceName,platform);
@@ -117,9 +125,11 @@ public final class DriveHome extends Activity {
     }
     /** The AP icon's tap: the Wi-Fi status, cut down to what is not right. */
     private void showApProblems(final Runnable nemesis) {
-        List<String> lines = ApStatus.problems(ap.report(), ApStatus.carplayLinks());
+        car.readProjection();
+        boolean connected = car.known && (car.carplay || car.androidAuto);
+        List<String> lines = ApStatus.problems(ap.report(), connected ? 1 : 0);
         TextView title = new TextView(this);
-        title.setText(ApStatus.stockSource(this) ? "내장 Wi-Fi 상태" : "무선랜카드 Wi-Fi 상태"); title.setTypeface(face.korean); title.setTextSize(24);
+        title.setText(ApStatus.stockSource(this) ? "내장 Wi-Fi 상태" : "KP 동글 Wi-Fi 상태"); title.setTypeface(face.korean); title.setTextSize(24);
         title.setPadding(20,16,20,12);
         TextView body = new TextView(this);
         body.setText(lines.isEmpty() ? ApStatus.ok(ap.report()) : TextUtils.join("\n", lines));
@@ -153,7 +163,7 @@ public final class DriveHome extends Activity {
         packages.addDataScheme("package");
         registerReceiver(managerChanges,packages);
         visible = true; face.nemesisIcon(car.nemesisIcon()); links.start();
-        ap.start(); profile.start(); tick.run(); showProjection();
+        labs.start(); ap.start(); profile.start(); tick.run(); showProjection();
         nowPlaying.start();
         if (SystemClock.elapsedRealtime() - weatherReceived >= 30 * 60 * 1000L) showWeather(new WeatherFeed.Report());
         feed.start(); handler.postDelayed(request, 10 * 60 * 1000L);
@@ -163,7 +173,7 @@ public final class DriveHome extends Activity {
             unregisterReceiver(changes);
             unregisterReceiver(managerChanges);
         }
-        nowPlaying.stop();
+        labs.stop(); nowPlaying.stop();
         visible = false; ap.stop(); profile.stop(); links.stop(); car.activePackage = "";
         feed.stop(); handler.removeCallbacksAndMessages(null);
         super.onStop();

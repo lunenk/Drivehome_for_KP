@@ -1,3 +1,5 @@
+> KP용 변경의 현재 기준은 [README](README.md)와 [통합 기록](docs/KP-INTEGRATION.md)입니다. 아래는 원본 구조 설명입니다. KP용 APK 빌드는 기존 DEBUG_KEYSTORE가 필수이며 새 키를 만들지 않습니다.
+
 # Gen5W 드라이브 홈 1.0.4
 
 Android 4.4(API 19)용 가로 홈 런처다. 앱 패키지는 `kr.drive.home`, 시작 액티비티는 `.DriveHome`이다. 웹 미리보기와 APK는 1280×456 기준 디자인을 공유한다.

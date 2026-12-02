@@ -6,3 +6,5 @@ __pycache__/
 /preview/gen5w-home.html
 /preview/gen5w-home.png
 /preview/gen5w-launcher-draft.zip
+
+/android-launcher/out/DriveHome-ci-unsigned.apk

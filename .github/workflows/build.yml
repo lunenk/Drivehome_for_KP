@@ -1,86 +1,41 @@
-name: Drive Home APK
-# Claude (Anthropic), 2026-11-28. JVM checks and the signed APK (android-launcher/build.sh, Android SDK
-# platform 19, build-tools 35.0.0). The keystore comes from the DRIVE_HOME_KEYSTORE_B64 secret
-# (the copy kept in the private lunenk/DL3-signing-keys repository); a build without it is not signed.
+name: Drive Home for KP checks
 on:
   push:
-    branches: [main, "claude/**"]
+    branches: [main, "codex/**", "claude/**"]
   pull_request:
   workflow_dispatch:
 permissions:
-  contents: write   # only the [commit-apk] step writes
+  contents: read
 jobs:
   apk:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "17"
-      - name: Android SDK platform 19 and build-tools 35.0.0
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-19" "build-tools;35.0.0" > /dev/null
+      - name: Android 19 toolchain and shell fixtures
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-19" "build-tools;35.0.0" > /dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y busybox-static mksh
       - name: JVM checks
         working-directory: android-launcher
         run: |
           set -eu
           export PLATFORM_JAR="$ANDROID_HOME/platforms/android-19/android.jar"
           mkdir -p "$RUNNER_TEMP/checks"
-          javac -encoding UTF-8 -cp "$PLATFORM_JAR" -d "$RUNNER_TEMP/checks" src/kr/drive/home/{ApStatus,ClockFormat,Briefing,PhoneState,StartupNotice,SplitScreen}.java checks/*.java
-          for check in ApStatusCheck ClockFormatCheck BriefingCheck PhoneStateCheck StartupNoticeCheck SplitScreenCheck; do
-              java -cp "$RUNNER_TEMP/checks:$PLATFORM_JAR" "kr.drive.home.$check"
+          javac -encoding UTF-8 -cp "$PLATFORM_JAR" -d "$RUNNER_TEMP/checks" src/kr/drive/home/{ApStatus,ClockFormat,Briefing,PhoneState,StartupNotice,RootCommand,PerformanceStats,SplitScreen}.java checks/*.java
+          for check in ApStatusCheck ClockFormatCheck BriefingCheck PhoneStateCheck StartupNoticeCheck SplitScreenCheck PerformanceStatsCheck RootCommandCheck; do
+            java -cp "$RUNNER_TEMP/checks:$PLATFORM_JAR" "kr.drive.home.$check"
           done
-      - name: Build and sign the APK
-        env:
-          KEYSTORE_B64: ${{ secrets.DRIVE_HOME_KEYSTORE_B64 }}
+      - name: Safety sender lifetime
+        run: TEST_CLASSES="$RUNNER_TEMP/checks:$ANDROID_HOME/platforms/android-19/android.jar" TEST_SHELL=$(command -v mksh) python3 tests/safety_sender_test.py
+      - name: Read-only KP probe fixtures
+        run: TEST_BUSYBOX=$(command -v busybox) TEST_SHELL=$(command -v mksh) python3 tests/kp_probe_test.py
+      - name: Compile sources without creating any signing key
         run: |
-          set -eu
-          export PLATFORM_JAR="$ANDROID_HOME/platforms/android-19/android.jar"
-          export BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
-          export DEBUG_KEYSTORE="$RUNNER_TEMP/drive-home.keystore"
-          if [ -z "$KEYSTORE_B64" ]; then
-            # No secret: build with a throwaway key so an agent can re-sign it with the private key repo's
-            # tools/resign_apk.py (AGENTS.md). [commit-apk] commits it as out/DriveHome-ci-unsigned.apk.
-            echo "::warning::DRIVE_HOME_KEYSTORE_B64 is not set; building with a throwaway key (re-sign before release)."
-            bash android-launcher/build.sh
-            mv android-launcher/out/DriveHome-debug.apk android-launcher/out/DriveHome-ci-unsigned.apk
-            sha256sum android-launcher/out/DriveHome-ci-unsigned.apk
-            echo "UNSIGNED=1" >> "$GITHUB_ENV"
-            exit 0
-          fi
-          echo "$KEYSTORE_B64" | base64 -d > "$DEBUG_KEYSTORE"
-          bash android-launcher/build.sh
-          "$BUILD_TOOLS/apksigner" verify --print-certs android-launcher/out/DriveHome-debug.apk \
-            | grep -q 'SHA-256 digest: 2851e9bb4e82b5aea7aec30a0c0078efa55d2c67ae88f28e708630cc6c55f018'
-          sha256sum android-launcher/out/DriveHome-debug.apk
-          rm -f "$DEBUG_KEYSTORE"
-          echo "SIGNED=1" >> "$GITHUB_ENV"
-      - name: Commit the APK
-        if: env.SIGNED == '1' && github.event_name == 'push' && contains(github.event.head_commit.message, '[commit-apk]')
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -eu
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add android-launcher/out/DriveHome-debug.apk
-          git commit -m "Drive Home: APK built by CI run $GITHUB_RUN_ID from $GITHUB_SHA" || exit 0
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
-      - name: Commit the throwaway-key APK for re-signing
-        if: env.UNSIGNED == '1' && github.event_name == 'push' && contains(github.event.head_commit.message, '[commit-apk]')
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -eu
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f android-launcher/out/DriveHome-ci-unsigned.apk
-          git commit -m "Drive Home: throwaway-key APK built by CI run $GITHUB_RUN_ID from $GITHUB_SHA (re-sign before release)" || exit 0
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
-      - uses: actions/upload-artifact@v4
-        if: env.SIGNED == '1'
-        with:
-          name: DriveHome
-          path: android-launcher/out/DriveHome-debug.apk
+          PLATFORM_JAR="$ANDROID_HOME/platforms/android-19/android.jar" BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0" BUILD_UNSIGNED=1 bash android-launcher/build.sh
+      - name: Verify committed signed USB and APK
+        run: BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0" python3 tools/verify_kp_release.py
