@@ -1,0 +1,5 @@
+android-launcher/assets/**/*.txt text eol=lf
+android-launcher/assets/*.txt text eol=lf
+android-launcher/assets/*.sh text eol=lf
+android-launcher/res/raw/*.json text eol=lf
+package/scripts/*.sh text eol=lf

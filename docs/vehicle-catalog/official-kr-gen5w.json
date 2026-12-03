@@ -1,0 +1,758 @@
+[
+  {
+    "brand": "hyundai",
+    "vehicle": "그랜저|더 뉴 그랜저 / 2021, Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "IGPE21HEV.KOR.S5W_M.V039.001.260902",
+    "device": "IGBH.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "그랜저|더 뉴 그랜저 / 2021, Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "IGPE21.KOR.S5W_M.V039.001.260902",
+    "device": "IGBS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "그랜저|더 뉴 그랜저 / 2021, Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "IGPEHEV.KOR.S5W_M.V039.001.260902",
+    "device": "IGAH.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "그랜저|더 뉴 그랜저 / 2021, Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "IGPE.KOR.S5W_M.V039.001.260902",
+    "device": "IGAS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "베뉴|2021 베뉴 [표준형 5W세대 블루링크]",
+    "software": "QX_21.KOR.S5W_M.V039.001.260902",
+    "device": "QXBS.S5AMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "베뉴|2023 베뉴 [표준형 5W세대 블루링크]",
+    "software": "QX_23.KOR.S5W_M.V039.001.260902",
+    "device": "QXBS.S5AMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "벨로스터|2020 벨로스터 N [표준형 5W세대 블루링크]",
+    "software": "JSN.KOR.S5W_M.V039.001.260902",
+    "device": "JSNBS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "스타리아|스타리아 / 2024, Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "US4_H.KOR.S5W_M.V039.001.260902",
+    "device": "US4AH.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "스타리아|스타리아 / 2024, Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "US4_24.KOR.S5W_M.V039.001.260902",
+    "device": "US4BS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "스타리아|스타리아 / 2024, Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "US4.KOR.S5W_M.V039.001.260902",
+    "device": "US4AS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "싼타페|더 뉴 싼타페 / Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "TM_H.KOR.S5W_M.V039.001.260902",
+    "device": "TMAH.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "싼타페|더 뉴 싼타페 / Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "TM_FL.KOR.S5W_M.V039.001.260902",
+    "device": "TMAS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "쏘나타|DN8 쏘나타 / 2021, 2023 센슈어스, Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "DN8_H_23.KOR.S5W_M.V039.001.260902",
+    "device": "DN8CH.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "쏘나타|DN8 쏘나타 / 2021, 2023 센슈어스, Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "DN8_23.KOR.S5W_M.V039.001.260902",
+    "device": "DN8CS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "쏘나타|DN8 쏘나타 / 2021, 2023 센슈어스, Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "DN8_H_22.KOR.S5W_M.V039.001.260902",
+    "device": "DN8BH.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "쏘나타|DN8 쏘나타 / 2021, 2023 센슈어스, Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "DN8_22.KOR.S5W_M.V039.001.260902",
+    "device": "DN8BS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "쏘나타|DN8 쏘나타 / 2021, 2023 센슈어스, Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "DN8HEV.KOR.S5W_M.V039.001.260902",
+    "device": "DN8AH.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "쏘나타|DN8 쏘나타 / 2021, 2023 센슈어스, Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "DN8.KOR.S5W_M.V039.001.260902",
+    "device": "DN8AS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "쏠라티|쏠라티 2023 [표준형 5W세대]",
+    "software": "EU_22.KOR.S5W_M.V025.001.260310",
+    "device": "EUAS.S5AMN.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "아반떼|올 뉴 아반떼 / 2022, Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "CN7HEV22.KOR.S5W_M.V039.001.260902",
+    "device": "CN7BH.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "아반떼|올 뉴 아반떼 / 2022, Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "CN7HEV.KOR.S5W_M.V039.001.260902",
+    "device": "CN7AH.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "아반떼|올 뉴 아반떼 / 2022, Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "CN7.KOR.S5W_M.V039.001.260902",
+    "device": "CN7AS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "아반떼|아반떼 N [표준형 5W세대 블루링크]",
+    "software": "CN7N.KOR.S5W_M.V039.001.260902",
+    "device": "CN7NBS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "아반떼|The new AVANTE / Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "CN7HEVPE.KOR.S5W_M.V039.001.260902",
+    "device": "CN7CH.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "아반떼|The new AVANTE / Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "CN7PE.KOR.S5W_M.V039.001.260902",
+    "device": "CN7CS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "아반떼|The new AVANTE N[표준형 5W세대 블루링크]",
+    "software": "CN7NPE.KOR.S5W_M.V039.001.260902",
+    "device": "CN7NCS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "아이오닉|더 뉴 아이오닉 / Plug-in Hybrid, Electric 포함 [표준형 5W세대 블루링크]",
+    "software": "AEPEEV.KOR.S5W_M.V039.001.260902",
+    "device": "AEAE.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "아이오닉|더 뉴 아이오닉 / Plug-in Hybrid, Electric 포함 [표준형 5W세대 블루링크]",
+    "software": "AEPEPHEV.KOR.S5W_M.V039.001.260902",
+    "device": "AEAP.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "아이오닉|더 뉴 아이오닉 / Plug-in Hybrid, Electric 포함 [표준형 5W세대 블루링크]",
+    "software": "AEPEHEV.KOR.S5W_M.V039.001.260902",
+    "device": "AEAH.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "아이오닉 5|아이오닉 5 [표준형 5W세대 블루링크]",
+    "software": "NEEV.KOR.S5W_M.V039.001.260902",
+    "device": "NE1AE.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "아이오닉 6|아이오닉 6 [표준형 5W세대 블루링크]",
+    "software": "CEEV.KOR.S5W_M.V039.001.260902",
+    "device": "CE1AE.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "캐스퍼|캐스퍼 [표준형 5W세대 블루링크]",
+    "software": "AX1.KOR.S5W_M.V039.001.260902",
+    "device": "AX1AS.S5AMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "캐스퍼|더 뉴 캐스퍼 [표준형 5W세대 블루링크]",
+    "software": "AX1_PE.KOR.S5W_M.V039.001.260902",
+    "device": "AX1BS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "캐스퍼|캐스퍼 일렉트릭 [표준형 5W세대 블루링크]",
+    "software": "AX1EV.KOR.S5W_M.V039.001.260902",
+    "device": "AX1BE.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "캐스퍼|캐스퍼 일렉트릭 2026 Lounge(KEV) [표준형 5W세대 블루링크]",
+    "software": "AX1EVKEV.KOR.S5W_M.V039.001.260902",
+    "device": "AX1BE.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "코나|더 뉴 코나 / 2020, Hybrid, Electric 포함 [표준형 5W세대 블루링크]",
+    "software": "OS_H_PE.KOR.S5W_M.V039.001.260902",
+    "device": "OSBH.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "코나|더 뉴 코나 / 2020, Hybrid, Electric 포함 [표준형 5W세대 블루링크]",
+    "software": "OS_PE.KOR.S5W_M.V039.001.260902",
+    "device": "OSBS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "코나|더 뉴 코나 / 2020, Hybrid, Electric 포함 [표준형 5W세대 블루링크]",
+    "software": "OSEV.KOR.S5W_M.V039.001.260902",
+    "device": "OSAE.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "코나|더 뉴 코나 / 2020, Hybrid, Electric 포함 [표준형 5W세대 블루링크]",
+    "software": "OSHEV.KOR.S5W_M.V039.001.260902",
+    "device": "OSAH.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "코나|코나 N [표준형 5W세대 블루링크]",
+    "software": "OSNPE.KOR.S5W_M.V039.001.260902",
+    "device": "OSNBS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "투싼|디 올 뉴 투싼 / Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "NX4HEV.KOR.S5W_M.V039.001.260902",
+    "device": "NX4AH.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "투싼|디 올 뉴 투싼 / Hybrid 포함 [표준형 5W세대 블루링크]",
+    "software": "NX4.KOR.S5W_M.V039.001.260902",
+    "device": "NX4AS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "팰리세이드|더 뉴 팰리세이드 [표준형 5W세대 블루링크]",
+    "software": "LX2_PE.KOR.S5W_M.V039.001.260902",
+    "device": "LX2BS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "팰리세이드|팰리세이드 [표준형 5W세대 블루링크]",
+    "software": "LX2.KOR.S5W_M.V039.001.260902",
+    "device": "LX2AS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "포터|포터 II Electric [표준형 5W세대 블루링크]",
+    "software": "HR_E_22.KOR.S5W_M.V039.001.260902",
+    "device": "HRAE.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "포터|2024 포터 II Electric [표준형 5W세대 블루링크]",
+    "software": "HR_E_24.KOR.S5W_M.V039.001.260902",
+    "device": "HRBE.S5BMC.D2KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "포터|2024 포터 II [표준형 5W세대 블루링크]",
+    "software": "HR24.KOR.S5W_M.V039.001.260902",
+    "device": "HRAS.S5BMC.D2KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "포터|2026 포터 II Electric [표준형 5W세대 블루링크]",
+    "software": "HREV26.KOR.S5W_M.V039.001.260902",
+    "device": "HRCE.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "hyundai",
+    "vehicle": "포터|2026 포터 II [표준형 5W세대 블루링크]",
+    "software": "HR26.KOR.S5W_M.V039.001.260902",
+    "device": "HRBS.S5BMC.KR",
+    "source": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "EV6|The Kia EV6 [표준형 5W세대 Kia Connect]",
+    "software": "CV_E.KOR.S5W_M.V039.001.260902",
+    "device": "CVAE.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "K3|The New K3 2021 [표준형 5W세대 Kia Connect]",
+    "software": "BDPE.KOR.S5W_M.V039.001.260902",
+    "device": "BDAS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "K5|3세대 K5 / 2022, Hybrid 포함 [표준형 5W세대 Kia Connect]",
+    "software": "DL3_H_22.KOR.S5W_M.V039.001.260902",
+    "device": "DL3BH.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "K5|3세대 K5 / 2022, Hybrid 포함 [표준형 5W세대 Kia Connect]",
+    "software": "DL3_22.KOR.S5W_M.V039.001.260902",
+    "device": "DL3BS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "K5|3세대 K5 / 2022, Hybrid 포함 [표준형 5W세대 Kia Connect]",
+    "software": "DL3HEV.KOR.S5W_M.V039.001.260902",
+    "device": "DL3AH.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "K5|3세대 K5 / 2022, Hybrid 포함 [표준형 5W세대 Kia Connect]",
+    "software": "DL3.KOR.S5W_M.V039.001.260902",
+    "device": "DL3AS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "K7|K7 Premier / Hybrid 포함 [표준형 5W세대 Kia Connect]",
+    "software": "YGPEHEV.KOR.S5W_M.V039.001.260902",
+    "device": "YGAH.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "K7|K7 Premier / Hybrid 포함 [표준형 5W세대 Kia Connect]",
+    "software": "YGPE.KOR.S5W_M.V039.001.260902",
+    "device": "YGAS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "K8|K8 / Hybrid 포함 [표준형 5W세대 Kia Connect]",
+    "software": "GL3HEV.KOR.S5W_M.V039.001.260902",
+    "device": "GL3AH.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "K8|K8 / Hybrid 포함 [표준형 5W세대 Kia Connect]",
+    "software": "GL3.KOR.S5W_M.V039.001.260902",
+    "device": "GL3AS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "그랜버드|그랜버드 슈퍼 프리미엄 [표준형 5W세대]",
+    "software": "GZNT.KOR.S5W_M.V026.001.260807",
+    "device": "GZAS.S5BMN.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "그랜버드|그랜버드 슈퍼 프리미엄 [표준형 5W세대 Kia Connect]",
+    "software": "GZ.KOR.S5W_M.V026.001.260807",
+    "device": "GZAS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "그랜버드|그랜버드 슈퍼 프리미엄(신규 로고) [표준형 5W세대]",
+    "software": "GZNT22.KOR.S5W_M.V026.001.260807",
+    "device": "GZBS.S5BMN.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "그랜버드|그랜버드 슈퍼 프리미엄(신규 로고) [표준형 5W세대 Kia Connect]",
+    "software": "GZ22.KOR.S5W_M.V026.001.260807",
+    "device": "GZBS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "니로|The New 니로 / 2022, Plug-in Hybrid, Electric 포함 [표준형 5W세대 Kia Connect]",
+    "software": "DE_P_22.KOR.S5W_M.V039.001.260902",
+    "device": "DEBP.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "니로|The New 니로 / 2022, Plug-in Hybrid, Electric 포함 [표준형 5W세대 Kia Connect]",
+    "software": "DE_H_22.KOR.S5W_M.V039.001.260902",
+    "device": "DEBH.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "니로|The New 니로 / 2022, Plug-in Hybrid, Electric 포함 [표준형 5W세대 Kia Connect]",
+    "software": "DE_E_22.KOR.S5W_M.V039.001.260902",
+    "device": "DEBE.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "니로|The New 니로 / 2022, Plug-in Hybrid, Electric 포함 [표준형 5W세대 Kia Connect]",
+    "software": "DEPEPHEV.KOR.S5W_M.V039.001.260902",
+    "device": "DEAP.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "니로|The New 니로 / 2022, Plug-in Hybrid, Electric 포함 [표준형 5W세대 Kia Connect]",
+    "software": "DEPEHEV.KOR.S5W_M.V039.001.260902",
+    "device": "DEAH.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "니로|The all-new Kia 니로 / Electric 포함 [표준형 5W세대 Kia Connect]",
+    "software": "SG2EV.KOR.S5W_M.V039.001.260902",
+    "device": "SG2AE.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "니로|The all-new Kia 니로 / Electric 포함 [표준형 5W세대 Kia Connect]",
+    "software": "SG2HEV.KOR.S5W_M.V039.001.260902",
+    "device": "SG2AH.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "니로|The Kia 니로 플러스 [표준형 5W세대 Kia Connect]",
+    "software": "DEPBV_E_22.KOR.S5W_M.V039.001.260902",
+    "device": "DECE.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "니로|The 2025 니로 / Hybrid, Electric 포함 [표준형 5W세대 Kia Connect]",
+    "software": "SG225EV.KOR.S5W_M.V039.001.260902",
+    "device": "SG2BE.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "니로|The 2025 니로 / Hybrid, Electric 포함 [표준형 5W세대 Kia Connect]",
+    "software": "SG225HEV.KOR.S5W_M.V039.001.260902",
+    "device": "SG2BH.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "레이|레이 / 2020, 2022 포함 [표준형 5W세대 Kia Connect]",
+    "software": "TAM_22.KOR.S5W_M.V039.001.260902",
+    "device": "TAMCS.S5AMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "레이|레이 / 2020, 2022 포함 [표준형 5W세대 Kia Connect]",
+    "software": "TAM.KOR.S5W_M.V039.001.260902",
+    "device": "TAMBS.S5AMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "레이|The New Kia 레이 / EV 포함 [표준형 5W세대 Kia Connect]",
+    "software": "TAM_E.KOR.S5W_M.V039.001.260902",
+    "device": "TAMEE.S5AMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "레이|The New Kia 레이 / EV 포함 [표준형 5W세대 Kia Connect]",
+    "software": "TAM_PE2.KOR.S5W_M.V039.001.260902",
+    "device": "TAMDS.S5AMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "레이|레이 2024 [표준형 5W세대 Kia Connect]",
+    "software": "TAM_24.KOR.S5W_M.V039.001.260902",
+    "device": "TAMFS.S5AMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "모닝|모닝 / 2022, 어반 포함 [표준형 5W세대 Kia Connect]",
+    "software": "JA_PE_22.KOR.S5W_M.V039.001.260902",
+    "device": "JACS.S5AMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "모닝|모닝 / 2022, 어반 포함 [표준형 5W세대 Kia Connect]",
+    "software": "JA_PE.KOR.S5W_M.V039.001.260902",
+    "device": "JABS.S5AMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "모닝|더 뉴 모닝 / 2027 포함 [표준형 5W세대 Kia Connect]",
+    "software": "JAPE2.KOR.S5W_M.V039.001.260902",
+    "device": "JADS.S5AMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "모하비|모하비 더 마스터 [표준형 5W세대 Kia Connect]",
+    "software": "HMPE2.KOR.S5W_M.V039.001.260902",
+    "device": "HMAS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "모하비|2021 모하비 [표준형 5W세대 Kia Connect]",
+    "software": "HM21.KOR.S5W_M.V039.001.260902",
+    "device": "HMBS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "모하비|The 2023 모하비 [표준형 5W세대 Kia Connect]",
+    "software": "HM22.KOR.S5W_M.V039.001.260902",
+    "device": "HMCS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "봉고|봉고 III Electric [표준형 5W세대 Kia Connect]",
+    "software": "PU_E_22.KOR.S5W_M.V039.001.260902",
+    "device": "PUAE.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "봉고|봉고 III 2024 Electric [표준형 5W세대 Kia Connect]",
+    "software": "PU_E_24.KOR.S5W_M.V039.001.260902",
+    "device": "PUBE.S5BMC.D2KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "봉고|봉고 III 2024 LPDi [표준형 5W세대 Kia Connect]",
+    "software": "PU24.KOR.S5W_M.V039.001.260902",
+    "device": "PUAS.S5BMC.D2KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "봉고|봉고 III 2026 Electric [표준형 5W세대 Kia Connect]",
+    "software": "PUEV26.KOR.S5W_M.V039.001.260902",
+    "device": "PUCE.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "봉고|봉고 III 2026 LPDi [표준형 5W세대 Kia Connect]",
+    "software": "PU26.KOR.S5W_M.V039.001.260902",
+    "device": "PUBS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "셀토스|셀토스 / 2021, 2022 포함 [표준형 5W세대 Kia Connect]",
+    "software": "SP2_22.KOR.S5W_M.V039.001.260902",
+    "device": "SP2CS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "셀토스|셀토스 / 2021, 2022 포함 [표준형 5W세대 Kia Connect]",
+    "software": "SP2_21.KOR.S5W_M.V039.001.260902",
+    "device": "SP2BS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "셀토스|셀토스 / 2021, 2022 포함 [표준형 5W세대 Kia Connect]",
+    "software": "SP2.KOR.S5W_M.V039.001.260902",
+    "device": "SP2AS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "셀토스|The new 셀토스 [표준형 5W세대 Kia Connect]",
+    "software": "SP2_PE.KOR.S5W_M.V039.001.260902",
+    "device": "SP2DS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "스팅어|스팅어 마이스터 / 2022 포함 [표준형 5W세대 Kia Connect]",
+    "software": "CK_PE_22.KOR.S5W_M.V039.001.260902",
+    "device": "CKBS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "스팅어|스팅어 마이스터 / 2022 포함 [표준형 5W세대 Kia Connect]",
+    "software": "CK_PE.KOR.S5W_M.V039.001.260902",
+    "device": "CKAS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "스포티지|The all-new 스포티지 / Hybrid 포함 [표준형 5W세대 Kia Connect]",
+    "software": "NQ5HEV.KOR.S5W_M.V039.001.260902",
+    "device": "NQ5AH.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "스포티지|The all-new 스포티지 / Hybrid 포함 [표준형 5W세대 Kia Connect]",
+    "software": "NQ5.KOR.S5W_M.V039.001.260902",
+    "device": "NQ5AS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "쏘렌토|4세대 쏘렌토 / 2022, Hybrid 포함 [표준형 5W세대 Kia Connect]",
+    "software": "MQ4HEV_22.KOR.S5W_M.V039.001.260902",
+    "device": "MQ4HEVBS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "쏘렌토|4세대 쏘렌토 / 2022, Hybrid 포함 [표준형 5W세대 Kia Connect]",
+    "software": "MQ4HEV_22.KOR.S5W_M.V039.001.260902",
+    "device": "MQ4BH.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "쏘렌토|4세대 쏘렌토 / 2022, Hybrid 포함 [표준형 5W세대 Kia Connect]",
+    "software": "MQ4_22.KOR.S5W_M.V039.001.260902",
+    "device": "MQ4BS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "쏘렌토|4세대 쏘렌토 / 2022, Hybrid 포함 [표준형 5W세대 Kia Connect]",
+    "software": "MQ4HEV.KOR.S5W_M.V039.001.260902",
+    "device": "MQ4AH.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "쏘렌토|4세대 쏘렌토 / 2022, Hybrid 포함 [표준형 5W세대 Kia Connect]",
+    "software": "MQ4.KOR.S5W_M.V039.001.260902",
+    "device": "MQ4AS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "쏘울|쏘울 부스터 / 2021, Electric 포함 [표준형 5W세대 Kia Connect]",
+    "software": "SK3_E_21.KOR.S5W_M.V039.001.260902",
+    "device": "SK3BE.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "쏘울|쏘울 부스터 / 2021, Electric 포함 [표준형 5W세대 Kia Connect]",
+    "software": "SK3_21.KOR.S5W_M.V039.001.260902",
+    "device": "SK3BS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "쏘울|쏘울 부스터 / 2021, Electric 포함 [표준형 5W세대 Kia Connect]",
+    "software": "SK3EV.KOR.S5W_M.V039.001.260902",
+    "device": "SK3AE.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "쏘울|쏘울 부스터 / 2021, Electric 포함 [표준형 5W세대 Kia Connect]",
+    "software": "SK3.KOR.S5W_M.V039.001.260902",
+    "device": "SK3AS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "카니발|4세대 카니발 / 2022 포함 [표준형 5W세대 Kia Connect]",
+    "software": "KA422.KOR.S5W_M.V039.001.260902",
+    "device": "KA4BS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  },
+  {
+    "brand": "kia",
+    "vehicle": "카니발|4세대 카니발 / 2022 포함 [표준형 5W세대 Kia Connect]",
+    "software": "KA4.KOR.S5W_M.V039.001.260902",
+    "device": "KA4AS.S5BMC.KR",
+    "source": "https://update.kia.com/KR/KO/updateNoticeView/software-version"
+  }
+]

@@ -1,0 +1,51 @@
+name: GitHub release
+# Claude (Anthropic), 2026-11-28. Publishes a committed release folder as a GitHub release.
+# Run it by hand (Actions → GitHub release → Run workflow). It only uploads files already in the repo;
+# nothing is rebuilt or re-signed here. Titles are English (user request, 2026-11-28); an existing release
+# gets its title and notes refreshed, not its files.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "버전 (예: 1.0.2). releases/<버전>/ 폴더를 올립니다"
+        required: true
+      remove:
+        description: "릴리스 목록에서 내릴 이전 태그 (선택, 예: v1.0.2). 태그는 남깁니다"
+        required: false
+        default: ""
+      prerelease:
+        description: "yes: 시험판(프리릴리스)으로 올립니다. Latest로 표시되지 않습니다"
+        required: false
+        default: ""
+      title:
+        description: "릴리스 제목 (선택, 영어). 비우면 기본 제목"
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          REMOVE: ${{ inputs.remove }}
+          PRERELEASE: ${{ inputs.prerelease }}
+          TITLE: ${{ inputs.title }}
+        run: |
+          set -eu
+          dir="releases/$VERSION"
+          (cd "$dir" && sha256sum -c SHA256SUMS)
+          title="Drive Home $VERSION"
+          [ -z "$TITLE" ] || title=$TITLE
+          pre=; [ "$PRERELEASE" != yes ] || pre=--prerelease   # Claude, 2026-11-29: test builds
+          if gh release view "v$VERSION" > /dev/null 2>&1; then
+            gh release edit "v$VERSION" --title "$title" --notes-file "$dir/RELEASE-NOTES.md" ${pre:+--prerelease}
+          else
+            gh release create "v$VERSION" --target "$GITHUB_SHA" --title "$title" $pre \
+              --notes-file "$dir/RELEASE-NOTES.md" "$dir"/*.zip "$dir/SHA256SUMS"
+          fi
+          if [ -n "$REMOVE" ]; then gh release delete "$REMOVE" --yes; fi
