@@ -276,12 +276,15 @@ final class WallpaperMenu {
         body.addView(header, new LinearLayout.LayoutParams(MATCH, px(48)));
         final android.widget.GridView grid = new android.widget.GridView(context);
         grid.setNumColumns(2);
+        grid.setScrollbarFadingEnabled(false);
         grid.setHorizontalSpacing(px(10));
         grid.setVerticalSpacing(px(10));
         LinearLayout.LayoutParams viewport = new LinearLayout.LayoutParams(MATCH, px(218));
         viewport.topMargin = px(10);
         body.addView(grid, viewport);
-        final TextView empty = text("차량 미확인", 20, regular);
+        final TextView empty = text("차량 미확인\n현대·기아 메뉴에서 차종을 선택해 주세요", 20, regular);
+        empty.setSingleLine(false);
+        empty.setMaxLines(2);
         empty.setGravity(Gravity.CENTER);
         body.addView(empty, new LinearLayout.LayoutParams(MATCH, px(100)));
         final TextView apply = button("적용", true);

@@ -49,7 +49,11 @@ def main():
     buffer = io.BytesIO(nemesis)
     with zipfile.ZipFile(buffer, 'a', zipfile.ZIP_DEFLATED) as package:
         for name in ('scripts/identify-vehicle.sh', 'scripts/preserve-vehicle.sh', 'vehicle-map.txt'):
-            package.writestr(name, (ROOT / 'package' / name).read_text(encoding='utf-8').encode())
+            info = zipfile.ZipInfo(name)
+            info.create_system = 3
+            info.external_attr = (0o100755 if name.endswith('.sh') else 0o100644) << 16
+            info.compress_type = zipfile.ZIP_DEFLATED
+            package.writestr(info, (ROOT / 'package' / name).read_text(encoding='utf-8').encode())
     nemesis = buffer.getvalue()
     usb_template = (source / 'DL3-DriveHome-1.0.99.8-USB.zip').read_bytes()
     readme = '''Drive Home for KP 1.1.0 (Codex)

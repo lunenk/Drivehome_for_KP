@@ -29,6 +29,8 @@ def main():
         assert 'package-version=' + VERSION + '\n' in metadata
         for hook, script in [('preinstall', 'scripts/identify-vehicle.sh'), ('preuninstall', 'scripts/preserve-vehicle.sh')]:
             assert hook + '=' + script + '\n' in metadata
+            info = nem.getinfo(script)
+            assert info.create_system == 3 and (info.external_attr >> 16) & 0o777 == 0o755, script
             assert nem.read(script) == (ROOT / 'package' / script).read_text().encode()
         assert nem.read('vehicle-map.txt') == (ROOT / 'package/vehicle-map.txt').read_text().encode()
         assert 'depends="usb-handler@>=1.17.1"' in metadata
