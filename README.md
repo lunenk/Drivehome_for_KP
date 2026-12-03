@@ -2,7 +2,7 @@
 
 Korea Projection **1.8.2**용 드라이브 홈입니다. 기존 [DL3-DriveHome 1.1.0-beta.8](https://github.com/lunenk/DL3-DriveHome/tree/v1.1.0-beta.8)의 화면과 기능을 가져와, KP 동글 상태 표시·안전 안내 재시도·실험실 성능 모니터를 추가했습니다. 작업: Codex.
 
-현재 릴리스 후보: **1.1.0**. APK와 NEMESIS 패키지 버전은 **1.1.0**, APK versionCode는 **30**입니다. **실차 설치, 재부팅, 화면 닫힘과 터치 동작은 아직 확인하지 않았습니다.**
+현재 버전: **1.1.0**. APK와 NEMESIS 패키지 버전은 **1.1.0**, APK versionCode는 **30**입니다. **실차 설치, 재부팅, 화면 닫힘과 터치 동작은 아직 확인하지 않았습니다.**
 
 ## 설치
 
