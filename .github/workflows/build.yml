@@ -26,16 +26,48 @@ jobs:
           set -eu
           export PLATFORM_JAR="$ANDROID_HOME/platforms/android-19/android.jar"
           mkdir -p "$RUNNER_TEMP/checks"
-          javac -encoding UTF-8 -cp "$PLATFORM_JAR" -d "$RUNNER_TEMP/checks" src/kr/drive/home/{ApStatus,ClockFormat,Briefing,PhoneState,StartupNotice,RootCommand,PerformanceStats,SplitScreen}.java checks/*.java
-          for check in ApStatusCheck ClockFormatCheck BriefingCheck PhoneStateCheck StartupNoticeCheck SplitScreenCheck PerformanceStatsCheck RootCommandCheck; do
+          javac -encoding UTF-8 -cp "$PLATFORM_JAR" -d "$RUNNER_TEMP/checks" src/kr/drive/home/*.java checks/*.java
+          for file in checks/*Check.java; do
+            check=$(basename "$file" .java)
             java -cp "$RUNNER_TEMP/checks:$PLATFORM_JAR" "kr.drive.home.$check"
           done
       - name: Safety sender lifetime
         run: TEST_CLASSES="$RUNNER_TEMP/checks:$ANDROID_HOME/platforms/android-19/android.jar" TEST_SHELL=$(command -v mksh) python3 tests/safety_sender_test.py
+      - name: Projection launch and fallback
+        run: PLATFORM_JAR="$ANDROID_HOME/platforms/android-19/android.jar" python3 tests/projection_entry_test.py
       - name: Read-only KP probe fixtures
         run: TEST_BUSYBOX=$(command -v busybox) TEST_SHELL=$(command -v mksh) python3 tests/kp_probe_test.py
+      - name: Wallpaper catalog and installation lifecycle
+        run: |
+          python3 tools/check_vehicle_catalog.py
+          python3 tests/vehicle_install_test.py
       - name: Compile sources without creating any signing key
         run: |
           PLATFORM_JAR="$ANDROID_HOME/platforms/android-19/android.jar" BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0" BUILD_UNSIGNED=1 bash android-launcher/build.sh
       - name: Verify committed signed USB and APK
         run: BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0" python3 tools/verify_kp_release.py
+
+  native-screens:
+    needs: apk
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Verify native views on Android 4.4
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 19
+          target: default
+          arch: x86
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -writable-system -skin 1280x456
+          disable-animations: true
+          script: python3 tests/native_screens.py native-screens
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: DriveHome-native-screens
+          path: native-screens

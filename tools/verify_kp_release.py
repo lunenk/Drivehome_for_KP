@@ -27,6 +27,10 @@ def main():
         metadata = nem.read('NEMESIS.data').decode()
         assert 'id=kr.drive.home\n' in metadata
         assert 'package-version=' + VERSION + '\n' in metadata
+        for hook, script in [('preinstall', 'scripts/identify-vehicle.sh'), ('preuninstall', 'scripts/preserve-vehicle.sh')]:
+            assert hook + '=' + script + '\n' in metadata
+            assert nem.read(script) == (ROOT / 'package' / script).read_text().encode()
+        assert nem.read('vehicle-map.txt') == (ROOT / 'package/vehicle-map.txt').read_text().encode()
         assert 'depends="usb-handler@>=1.17.1"' in metadata
         for key, limit in [('short-desc', 64), ('detailed-desc', 256)]:
             value = re.search('^' + key + r'="(.*)"$', metadata, re.M).group(1)
@@ -36,14 +40,21 @@ def main():
     build_tools = Path(os.environ['BUILD_TOOLS'])
     with tempfile.TemporaryDirectory() as temp:
         path = Path(temp) / 'DriveHome.apk'; path.write_bytes(apk)
-        cert = subprocess.check_output([str(build_tools / 'apksigner'), 'verify', '--verbose', '--min-sdk-version', '19', '--print-certs', str(path)], text=True)
+        signer = [str(build_tools / 'apksigner')]
+        if os.name == 'nt':
+            signer = [os.environ.get('JAVA', 'java'), '-jar', str(build_tools / 'apksigner.jar')]
+        cert = subprocess.check_output(signer + ['verify', '--verbose', '--min-sdk-version', '19', '--print-certs', str(path)], text=True, encoding='utf-8')
         assert 'SHA-256 digest: ' + CERT in cert
         assert 'Verified using v1 scheme (JAR signing): true' in cert
-        badging = subprocess.check_output([str(build_tools / 'aapt'), 'dump', 'badging', str(path)], text=True)
-        assert "versionCode='24'" in badging and "versionName='" + VERSION + "'" in badging
+        badging = subprocess.check_output([str(build_tools / 'aapt'), 'dump', 'badging', str(path)], text=True, encoding='utf-8')
+        assert "versionCode='30'" in badging and "versionName='" + VERSION + "'" in badging
         assert "sdkVersion:'19'" in badging
     with zipfile.ZipFile(io.BytesIO(apk)) as z:
         assert z.read('assets/kp-status.sh') == (ROOT / 'android-launcher/assets/kp-status.sh').read_bytes()
+        assert b'\r' not in z.read('assets/kp-status.sh')
+        assert z.read('assets/wallpapers.json') == (ROOT / 'android-launcher/assets/wallpapers.json').read_bytes()
+        for file in (ROOT / 'android-launcher/res/drawable-nodpi').glob('wallpaper_*.webp'):
+            assert z.read('res/drawable-nodpi-v4/' + file.name) == file.read_bytes(), file.name
         blocker = 'assets/split-screen-blocker/hmgapi.gen5w-split-screen-blocker-1.3.0.zip'
         assert z.read(blocker) == (ROOT / 'android-launcher' / blocker).read_bytes()
         old = ROOT / 'releases/1.1.0-beta.8/DL3-DriveHome-1.0.99.8-NEMESIS.zip'

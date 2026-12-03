@@ -1,0 +1,1043 @@
+[
+  {
+    "model": "k5_dl3",
+    "edition": "2023 K5 DL3 전기형",
+    "catalog": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/catalog/catalog_3rdgenk5.pdf",
+    "printed": "2023-07",
+    "reference": "https://www.hyundaimotorgroup.com/ko/news/CONT0000000000119790",
+    "pages": {
+      "dl3_2023_hev": [
+        3,
+        12,
+        17
+      ],
+      "dl3_2023_gas": [
+        3,
+        12,
+        17
+      ],
+      "dl3_2023_turbo": [
+        3,
+        12,
+        17
+      ]
+    }
+  },
+  {
+    "model": "veloster_js_n",
+    "edition": "벨로스터 N JS 국내 최종 판매 사양",
+    "catalog": "https://www.hyundai.com/contents/repn-car/catalog/veloster-n-catalog.pdf",
+    "printed": "2022-06",
+    "reference": "https://www.hyundai.com/contents/repn-car/catalog/veloster-n-price.pdf",
+    "pages": {
+      "veloster_js_n_0": [
+        1,
+        10
+      ],
+      "veloster_js_n_1": [
+        1,
+        10
+      ]
+    }
+  },
+  {
+    "model": "kona_os_n",
+    "edition": "코나 N OS 국내 최종 판매 사양",
+    "catalog": "https://www.hyundai.com/contents/repn-car/catalog/kona-n-catalog.pdf",
+    "printed": "2022-12",
+    "reference": "https://www.hyundai.com/contents/repn-car/catalog/kona-n-price.pdf",
+    "pages": {
+      "kona_os_n_0": [
+        1,
+        10
+      ],
+      "kona_os_n_1": [
+        1,
+        10
+      ]
+    }
+  },
+  {
+    "model": "ioniq6_ce",
+    "edition": "아이오닉 6 CE 초기형, 2025년 7월 부분변경 직전 국내 인쇄본",
+    "catalog": "https://www.hyundai.com/contents/repn-car/catalog/ioniq6-catalog.pdf",
+    "printed": "2025-07",
+    "reference": "https://www.hyundaimotorgroup.com/ko/news/CONT0000000000182012",
+    "pages": {
+      "ioniq6_ce_exclusive": [
+        17
+      ],
+      "ioniq6_ce_exclusive_plus": [
+        18
+      ],
+      "ioniq6_ce_prestige": [
+        19
+      ],
+      "ioniq6_ce_black": [
+        8,
+        9
+      ]
+    }
+  },
+  {
+    "model": "k3_bdpe",
+    "edition": "2024 K3·K3 GT 국내형",
+    "catalog": "https://carbooks.tistory.com/125",
+    "printed": "2024-05",
+    "reference": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/price/price_k3-gt.pdf",
+    "pages": {
+      "k3_bdpe_gas": [
+        3
+      ],
+      "k3_bdpe_gt": [
+        12
+      ]
+    }
+  },
+  {
+    "model": "k7_ygpe",
+    "edition": "2021 K7 프리미어, K8 출시 전 국내형",
+    "catalog": "https://carbooks.tistory.com/175",
+    "printed": "2020-10",
+    "reference": "https://www.hyundaimotorgroup.com/ko/story/CONT0000000000002525",
+    "pages": {
+      "k7_ygpe_gas25": [
+        18
+      ],
+      "k7_ygpe_gas30": [
+        18
+      ],
+      "k7_ygpe_lpi": [
+        18
+      ],
+      "k7_ygpe_hev": [
+        18
+      ]
+    }
+  },
+  {
+    "model": "mohave_hm",
+    "edition": "2024 모하비 더 마스터 · 신형 기아 엠블럼",
+    "catalog": "https://carbooks.tistory.com/13",
+    "printed": "2024-03",
+    "reference": "https://www.kia.com/content/dam/kwcms/kr/ko/files/RJS/price/price_mohave.pdf",
+    "pages": {
+      "mohave_hm_masters": [
+        3
+      ],
+      "mohave_hm_gravity": [
+        19
+      ]
+    }
+  },
+  {
+    "model": "ev6_cv",
+    "edition": "2024 EV6 초기형, 더 뉴 EV6 출시 전 국내형",
+    "catalog": "https://carbooks.tistory.com/7",
+    "printed": "2024-03",
+    "reference": "https://www.hyundaimotorgroup.com/ko/news/CONT0000000000149363",
+    "pages": {
+      "ev6_cv_base": [
+        14
+      ],
+      "ev6_cv_gtline": [
+        14
+      ],
+      "ev6_cv_gt": [
+        14
+      ]
+    }
+  },
+  {
+    "model": "stinger_ckpe",
+    "edition": "2023 스팅어 마이스터 및 트리뷰트 에디션",
+    "catalog": "https://carbooks.tistory.com/208",
+    "printed": "2022-12",
+    "reference": "https://www.hyundaimotorgroup.com/ko/story/CONT0000000000072179",
+    "pages": {
+      "stinger_ckpe_gas25": [
+        17
+      ],
+      "stinger_ckpe_gt": [
+        9
+      ],
+      "stinger_ckpe_tribute": [
+        17
+      ]
+    }
+  },
+  {
+    "model": "grandeur_igpe",
+    "edition": "2022 그랜저 IG 부분변경 국내형",
+    "catalog": "https://wonjc.tistory.com/1727",
+    "printed": "2022-08",
+    "reference": "https://www.hyundaimotorgroup.com/ko/story/CONT0000000000064705",
+    "pages": {
+      "grandeur_igpe_premium": [
+        21
+      ],
+      "grandeur_igpe_leblanc": [
+        22
+      ],
+      "grandeur_igpe_exclusive": [
+        23
+      ],
+      "grandeur_igpe_calligraphy": [
+        24
+      ],
+      "grandeur_igpe_hev": [
+        18
+      ]
+    }
+  },
+  {
+    "model": "tucson_nx4",
+    "edition": "2023 투싼 NX4 초기형",
+    "catalog": "https://carbooks.tistory.com/67",
+    "printed": "2022-07",
+    "reference": "https://www.hyundaimotorgroup.com/ko/news/CONT0000000000125545",
+    "pages": {
+      "tucson_nx4_modern": [
+        23
+      ],
+      "tucson_nx4_premium": [
+        24
+      ],
+      "tucson_nx4_inspiration": [
+        25
+      ],
+      "tucson_nx4_adventure": [
+        16
+      ],
+      "tucson_nx4_hev": [
+        19
+      ],
+      "tucson_nx4_nline": [
+        21
+      ]
+    },
+    "successorReference": "https://www.hyundaimotorgroup.com/ko/news/CONT0000000000125545"
+  },
+  {
+    "model": "palisade_lx2pe",
+    "edition": "2024 팰리세이드 LX2 부분변경 국내형",
+    "catalog": "https://carbooks.tistory.com/23",
+    "printed": "2024-03",
+    "reference": "https://www.hyundaimotorgroup.com/ko/amp/CONT0000000000094847",
+    "pages": {
+      "palisade_lx2pe_exclusive": [
+        25
+      ],
+      "palisade_lx2pe_leblanc": [
+        26
+      ],
+      "palisade_lx2pe_prestige": [
+        27
+      ],
+      "palisade_lx2pe_calligraphy": [
+        28
+      ],
+      "palisade_lx2pe_black": [
+        28
+      ]
+    }
+  },
+  {
+    "model": "avante_cn7n",
+    "edition": "2023 아반떼 N 초기형",
+    "catalog": "https://carbooks.tistory.com/245",
+    "printed": "2022-12",
+    "reference": "https://www.hyundaimotorgroup.com/ko/news/CONT0000000000102718",
+    "pages": {
+      "avante_cn7n_n": [
+        10
+      ]
+    }
+  },
+  {
+    "model": "avante_cn7npe",
+    "edition": "더 뉴 아반떼 N · 2026년 11월 국내 카탈로그",
+    "catalog": "https://www.hyundai.com/contents/repn-car/catalog/avante-n-catalog.pdf",
+    "printed": "2026-11",
+    "reference": "https://www.hyundai.com/contents/repn-car/catalog/avante-n-price.pdf",
+    "pages": {
+      "avante_cn7npe_n": [
+        20
+      ],
+      "avante_cn7npe_monochrome": [
+        16
+      ]
+    }
+  },
+  {
+    "model": "ioniq5_ne",
+    "edition": "2023 아이오닉 5 NE 초기형",
+    "catalog": "https://carbooks.tistory.com/275",
+    "printed": "2022-07",
+    "reference": "https://www.hyundaimotorgroup.com/ko/amp/CONT0000000000137598",
+    "pages": {
+      "ioniq5_ne_exclusive": [
+        21
+      ],
+      "ioniq5_ne_prestige": [
+        22
+      ]
+    },
+    "successorReference": "https://www.hyundaimotorgroup.com/ko/news/CONT0000000000137598"
+  },
+  {
+    "model": "avante_cn7pe",
+    "edition": "더 뉴 아반떼 · 2026년 7월 국내 카탈로그",
+    "catalog": "https://www.hyundai.com/contents/repn-car/catalog/avante-catalog.pdf",
+    "printed": "2026-07",
+    "reference": "https://www.hyundai.com/contents/repn-car/catalog/avante-price.pdf",
+    "pages": {
+      "avante_cn7pe_smart": [
+        19
+      ],
+      "avante_cn7pe_inspiration": [
+        20
+      ],
+      "avante_cn7pe_hev": [
+        11
+      ],
+      "avante_cn7pe_nline": [
+        13
+      ]
+    }
+  },
+  {
+    "model": "venue_qx",
+    "edition": "베뉴 QX · 2026년 11월 국내 카탈로그",
+    "catalog": "https://www.hyundai.com/contents/repn-car/catalog/venue-catalog.pdf",
+    "printed": "2026-11",
+    "reference": "https://www.hyundai.com/contents/repn-car/catalog/venue-price.pdf",
+    "pages": {
+      "venue_qx_smart": [
+        14
+      ],
+      "venue_qx_premium": [
+        14
+      ],
+      "venue_qx_flux": [
+        14
+      ]
+    }
+  },
+  {
+    "model": "casper_ax1pe",
+    "edition": "2026 더 뉴 캐스퍼 · 국내 가솔린",
+    "catalog": "https://casper.hyundai.com/wcontents/repn-car/catalog/AX06/AX_CASPER_catalog.pdf",
+    "printed": "2026-01",
+    "reference": "https://www.hyundaimotorgroup.com/ko/amp/CONT0000000000180743",
+    "pages": {
+      "casper_ax1pe_smart": [
+        16
+      ],
+      "casper_ax1pe_essential": [
+        17
+      ],
+      "casper_ax1pe_inspiration": [
+        18
+      ]
+    }
+  },
+  {
+    "model": "casper_ax1ev",
+    "edition": "2026 캐스퍼 일렉트릭",
+    "catalog": "https://casper.hyundai.com/wcontents/repn-car/catalog/AX05/AX_CASPER_Electric_catalog.pdf",
+    "printed": "2026-04",
+    "reference": "https://www.hyundaimotorgroup.com/ko/amp/CONT0000000000180743",
+    "pages": {
+      "casper_ax1ev_premium": [
+        22
+      ],
+      "casper_ax1ev_inspiration": [
+        23
+      ],
+      "casper_ax1ev_cross": [
+        11
+      ]
+    }
+  },
+  {
+    "model": "casper_ax1evkev",
+    "edition": "2026 캐스퍼 일렉트릭 라운지 · 전용 외관",
+    "catalog": "https://www.hyundaimotorgroup.com/ko/news/hyundai-casper-electric-lounge-launch",
+    "printed": "2026-03",
+    "reference": "https://casper.hyundai.com/wcontents/repn-car/catalog/AX05/AX_CASPER_Electric_price.pdf",
+    "pages": {
+      "casper_ax1evkev_lounge": []
+    },
+    "view": "현대차 보도자료 대표 외관 사진"
+  },
+  {
+    "model": "morning_jape2",
+    "edition": "더 뉴 모닝 · 2026년 11월 국내 카탈로그",
+    "catalog": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/catalog/catalog_morning.pdf",
+    "printed": "2026-11",
+    "reference": "https://www.kia.com/kr/vehicles/morning/price",
+    "pages": {
+      "morning_jape2_gas": [
+        3
+      ],
+      "morning_jape2_gtline": [
+        6
+      ]
+    }
+  },
+  {
+    "model": "ray_tampe2",
+    "edition": "더 뉴 기아 레이 · 2026년 11월 국내 카탈로그",
+    "catalog": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/catalog/catalog_ray.pdf",
+    "printed": "2026-11",
+    "reference": "https://www.kia.com/kr/vehicles/ray/price",
+    "pages": {
+      "ray_tampe2_gas": [
+        2
+      ],
+      "ray_tampe2_xline": [
+        4
+      ],
+      "ray_tampe2_ev": [
+        10
+      ]
+    }
+  },
+  {
+    "model": "niro_de",
+    "edition": "2022 니로 DE · 국내 최종형 신형 기아 엠블럼",
+    "catalog": "https://www.kia.com/content/dam/kwcms/kr/ko/files/GDE/catalog/catalog_niro.pdf",
+    "printed": "2021-11",
+    "reference": "https://www.kia.com/content/dam/kwcms/kr/ko/files/EDE/catalog/catalog_niro-ev.pdf",
+    "pages": {
+      "niro_de_hev": [
+        2
+      ],
+      "niro_de_phev": [
+        9
+      ],
+      "niro_de_ev": [
+        3
+      ]
+    },
+    "variantSources": {
+      "niro_de_ev": {
+        "catalog": "https://www.kia.com/content/dam/kwcms/kr/ko/files/EDE/catalog/catalog_niro-ev.pdf",
+        "pages": [
+          3
+        ]
+      }
+    }
+  },
+  {
+    "model": "soul_sk3",
+    "edition": "2021 쏘울 부스터 · 국내 최종형",
+    "catalog": "https://www.kia.com/content/dam/kwcms/kr/ko/files/XSK/catalog/catalog_soul.pdf",
+    "printed": "2020-11",
+    "reference": "https://daniel615.tistory.com/15",
+    "pages": {
+      "soul_sk3_turbo": [
+        3
+      ],
+      "soul_sk3_ev": [
+        3
+      ]
+    },
+    "variantSources": {
+      "soul_sk3_ev": {
+        "catalog": "https://daniel615.tistory.com/15",
+        "pages": [
+          3
+        ]
+      }
+    }
+  },
+  {
+    "model": "kona_ospe",
+    "edition": "더 뉴 코나 OS · 2022년 12월 국내 최종 카탈로그",
+    "catalog": "https://www.hyundai.com/contents/repn-car/catalog/kona-n-line-catalog.pdf",
+    "printed": "2022-12",
+    "reference": "https://www.hyundai.com/contents/repn-car/catalog/kona-n-line-price.pdf",
+    "pages": {
+      "kona_ospe_modern": [
+        26
+      ],
+      "kona_ospe_inspiration": [
+        27
+      ],
+      "kona_ospe_nline": [
+        20
+      ],
+      "kona_ospe_hybrid": [
+        23
+      ]
+    }
+  },
+  {
+    "model": "kona_os",
+    "edition": "코나 OS 초기형 · 국내 HEV·EV",
+    "catalog": "https://carbooks.tistory.com/259",
+    "printed": "2020-03",
+    "reference": "https://carbooks.tistory.com/258",
+    "pages": {
+      "kona_os_hybrid": [
+        9
+      ],
+      "kona_os_electric": [
+        9
+      ]
+    },
+    "variantSources": {
+      "kona_os_electric": {
+        "catalog": "https://carbooks.tistory.com/258",
+        "pages": [
+          9
+        ]
+      }
+    }
+  },
+  {
+    "model": "casper_ax1",
+    "edition": "캐스퍼 AX1 초기형 · 2024 국내 사양",
+    "catalog": "https://carbooks.tistory.com/54",
+    "printed": "2023-04",
+    "reference": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version",
+    "pages": {
+      "casper_ax1_essential": [
+        20
+      ],
+      "casper_ax1_inspiration": [
+        21
+      ]
+    }
+  },
+  {
+    "model": "niro_sg2",
+    "edition": "니로 SG2 초기형 · 2026년 1월 국내 카탈로그",
+    "catalog": "https://www.kia.com/content/dam/kwp/kr/ko/vehicles/pdf/catalog/catalog_niro-ev.pdf",
+    "printed": "2026-01",
+    "reference": "https://www.hyundaimotorgroup.com/ko/news/kia-the-new-niro-sales-launch",
+    "pages": {
+      "niro_sg2_hybrid": [
+        2
+      ],
+      "niro_sg2_ev": [
+        11
+      ]
+    }
+  },
+  {
+    "model": "carnival_ka4",
+    "edition": "2023 카니발 KA4 초기형",
+    "catalog": "https://carbooks.tistory.com/314",
+    "printed": "2023-01",
+    "reference": "https://www.hyundaimotorgroup.com/ko/news/CONT0000000000120188",
+    "pages": {
+      "carnival_ka4_passenger": [
+        3
+      ],
+      "carnival_ka4_hilimousine": [
+        2
+      ]
+    },
+    "variantSources": {
+      "carnival_ka4_hilimousine": {
+        "catalog": "https://carbooks.tistory.com/304",
+        "pages": [
+          2
+        ]
+      }
+    }
+  },
+  {
+    "model": "seltos_sp2",
+    "edition": "2022 셀토스 SP2 초기형",
+    "catalog": "https://carbooks.tistory.com/173",
+    "printed": "2022-01",
+    "reference": "https://update.kia.com/KR/KO/updateNoticeView/software-version",
+    "pages": {
+      "seltos_sp2_gas": [
+        3
+      ]
+    }
+  },
+  {
+    "model": "ray_tam",
+    "edition": "2022 레이 · 더 뉴 기아 레이 이전",
+    "catalog": "https://carbooks.tistory.com/44",
+    "printed": "2022-04",
+    "reference": "https://update.kia.com/KR/KO/updateNoticeView/software-version",
+    "pages": {
+      "ray_tam_gas": [
+        2
+      ]
+    }
+  },
+  {
+    "model": "venue_qx21",
+    "edition": "2021 베뉴 · 국내 사양",
+    "catalog": "https://carbooks.tistory.com/252",
+    "printed": "2020-10",
+    "reference": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version",
+    "pages": {
+      "venue_qx21_v21s": [
+        15
+      ],
+      "venue_qx21_v21f": [
+        6
+      ],
+      "venue_qx21_v21flux": [
+        8
+      ]
+    }
+  },
+  {
+    "model": "santafe_tm",
+    "edition": "더 뉴 싼타페 TM · 2023 국내 사양",
+    "catalog": "https://carbooks.tistory.com/46",
+    "printed": "2023",
+    "reference": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version",
+    "pages": {
+      "santafe_tm_exclusive": [
+        22
+      ],
+      "santafe_tm_prestige": [
+        23
+      ],
+      "santafe_tm_calligraphy": [
+        24
+      ],
+      "santafe_tm_tmhex": [
+        14
+      ],
+      "santafe_tm_tmhpr": [
+        14
+      ],
+      "santafe_tm_tmhca": [
+        9
+      ]
+    },
+    "variantSources": {
+      "santafe_tm_tmhex": {
+        "catalog": "https://carbooks.tistory.com/48",
+        "printed": "2022-06",
+        "pages": [
+          14
+        ]
+      },
+      "santafe_tm_tmhpr": {
+        "catalog": "https://carbooks.tistory.com/48",
+        "printed": "2022-06",
+        "pages": [
+          14
+        ]
+      },
+      "santafe_tm_tmhca": {
+        "catalog": "https://carbooks.tistory.com/48",
+        "printed": "2022-06",
+        "pages": [
+          9
+        ]
+      }
+    }
+  },
+  {
+    "model": "avante_cn7",
+    "edition": "아반떼 CN7 초기형, 2023년 3월 부분변경 직전 국내 인쇄본",
+    "catalog": "https://www.hyundai.com/contents/repn-car/catalog/avante-n-line-catalog.pdf",
+    "printed": "2023-02",
+    "reference": "https://www.hyundaimotorgroup.com/ko/news/CONT0000000000081170",
+    "pages": {
+      "avante_cn7_gas_modern": [
+        25
+      ],
+      "avante_cn7_gas_inspiration": [
+        26
+      ],
+      "avante_cn7_turbo_nline": [
+        27
+      ],
+      "avante_cn7_cnh": [
+        17
+      ]
+    },
+    "variantSources": {
+      "avante_cn7_cnh": {
+        "catalog": "https://www.hyundai.com/contents/repn-car/catalog/avante-n-line-catalog.pdf",
+        "printed": "2022",
+        "pages": [
+          17
+        ]
+      }
+    }
+  },
+  {
+    "model": "sonata_dn8",
+    "edition": "2023 쏘나타 센슈어스 및 N Line, 디 엣지 이전",
+    "catalog": "https://www.hyundai.com/contents/repn-car/catalog/sonata-n-line-catalog.pdf",
+    "printed": "2023-03",
+    "reference": "https://www.hyundai.com/kr/ko/brand/brandstory/model/sonata-history/2023-sonata-the-edge",
+    "pages": {
+      "sonata_dn8_gas_modern": [
+        26
+      ],
+      "sonata_dn8_gas_premium": [
+        27
+      ],
+      "sonata_dn8_gas_inspiration": [
+        28
+      ],
+      "sonata_dn8_nline": [
+        29
+      ],
+      "sonata_dn8_dnh": [
+        17
+      ]
+    },
+    "variantSources": {
+      "sonata_dn8_dnh": {
+        "catalog": "https://www.hyundai.com/contents/repn-car/catalog/sonata-n-line-catalog.pdf",
+        "printed": "2023",
+        "pages": [
+          17
+        ]
+      }
+    }
+  },
+  {
+    "model": "sonata_dn8original",
+    "edition": "쏘나타 DN8 · 초기 2.0 국내 외관",
+    "catalog": "https://carbooks.tistory.com/117",
+    "printed": "2020-01",
+    "reference": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version",
+    "pages": {
+      "sonata_dn8original_dn0s": [
+        14
+      ],
+      "sonata_dn8original_dn0p": [
+        14
+      ],
+      "sonata_dn8original_dn0i": [
+        15
+      ]
+    }
+  },
+  {
+    "model": "ioniq_ae",
+    "edition": "더 뉴 아이오닉 AE · 2020년 11월 국내 카탈로그",
+    "catalog": "https://www.hyundai.com/contents/repn-car/catalog/ioniq-hybrid-catalog.pdf",
+    "printed": "2020-11",
+    "reference": "https://www.hyundai.com/contents/repn-car/catalog/ioniq-electric-catalog.pdf",
+    "pages": {
+      "ioniq_ae_hevi": [
+        14
+      ],
+      "ioniq_ae_hevn": [
+        14
+      ],
+      "ioniq_ae_hevq": [
+        14
+      ],
+      "ioniq_ae_evq": [
+        9
+      ],
+      "ioniq_ae_aepn": [
+        17
+      ],
+      "ioniq_ae_aepq": [
+        17
+      ]
+    },
+    "variantSources": {
+      "ioniq_ae_aepn": {
+        "catalog": "https://www.hyundai.com/content/dam/hyundai/kr/ko/data/vehicles/catalog/ioniq-catalog.pdf",
+        "printed": "2020-03",
+        "pages": [
+          17
+        ]
+      },
+      "ioniq_ae_aepq": {
+        "catalog": "https://www.hyundai.com/content/dam/hyundai/kr/ko/data/vehicles/catalog/ioniq-catalog.pdf",
+        "printed": "2020-03",
+        "pages": [
+          17
+        ]
+      }
+    }
+  },
+  {
+    "model": "palisade_lx2",
+    "edition": "팰리세이드 LX2 부분변경 이전",
+    "catalog": "https://carbooks.tistory.com/33",
+    "printed": "2021-04",
+    "reference": "https://update.hyundai.com/KR/KO/updateNoticeView/software-version",
+    "pages": {
+      "palisade_lx2_pal0e": [
+        12
+      ],
+      "palisade_lx2_pal0p": [
+        12
+      ],
+      "palisade_lx2_pal0c": [
+        12
+      ]
+    }
+  },
+  {
+    "model": "niro_deold",
+    "edition": "더 뉴 니로 · 초기 로고",
+    "catalog": "https://carbooks.tistory.com/188",
+    "printed": "2020-05",
+    "reference": "https://update.kia.com/KR/KO/updateNoticeView/software-version",
+    "pages": {
+      "niro_deold_de0h": [
+        2
+      ],
+      "niro_deold_de0p": [
+        9
+      ]
+    }
+  },
+  {
+    "model": "morning_jape21",
+    "edition": "모닝 어반 · 초기 로고",
+    "catalog": "https://carbooks.tistory.com/126",
+    "printed": "2021-05",
+    "reference": "https://update.kia.com/KR/KO/updateNoticeView/software-version",
+    "pages": {
+      "morning_jape21_urb21std": [
+        13
+      ],
+      "morning_jape21_urb21sig": [
+        13
+      ]
+    }
+  },
+  {
+    "model": "morning_jape22",
+    "edition": "모닝 어반 · 신규 로고",
+    "catalog": "https://carbooks.tistory.com/127",
+    "printed": "2022-09",
+    "reference": "https://update.kia.com/KR/KO/updateNoticeView/software-version",
+    "pages": {
+      "morning_jape22_urb22std": [
+        13
+      ],
+      "morning_jape22_urb22sig": [
+        13
+      ]
+    }
+  },
+  {
+    "model": "mohave_hm21",
+    "edition": "모하비 더 마스터 · 국내 초기 로고",
+    "catalog": "https://carbooks.tistory.com/156",
+    "printed": "2021-01",
+    "reference": "https://update.kia.com/KR/KO/updateNoticeView/software-version",
+    "pages": {
+      "mohave_hm21_hm21std": [
+        4
+      ],
+      "mohave_hm21_hm21g": [
+        19
+      ]
+    }
+  },
+  {
+    "model": "seltos_sp2old",
+    "edition": "셀토스 SP2 · 국내 초기 로고",
+    "catalog": "https://carbooks.tistory.com/174",
+    "printed": "2020-03",
+    "reference": "https://update.kia.com/KR/KO/updateNoticeView/software-version",
+    "pages": {
+      "seltos_sp2old_sp0g": [
+        4
+      ]
+    }
+  },
+  {
+    "model": "seltos_sp2pe",
+    "edition": "더 뉴 셀토스 · 2025 국내 사양",
+    "catalog": "https://carbooks.tistory.com/350",
+    "printed": "2025-05",
+    "reference": "https://update.kia.com/KR/KO/updateNoticeView/software-version",
+    "pages": {
+      "seltos_sp2pe_sppestd": [
+        15
+      ],
+      "seltos_sp2pe_sppex": [
+        6
+      ]
+    }
+  },
+  {
+    "model": "stinger_ckold",
+    "edition": "스팅어 마이스터 · 초기 로고",
+    "catalog": "https://carbooks.tistory.com/207",
+    "printed": "2020-08",
+    "reference": "https://update.kia.com/KR/KO/updateNoticeView/software-version",
+    "pages": {
+      "stinger_ckold_ckold25": [
+        14
+      ],
+      "stinger_ckold_ckold33": [
+        14
+      ]
+    }
+  },
+  {
+    "model": "sportage_nq5",
+    "edition": "2024 스포티지 NQ5 초기형",
+    "catalog": "https://carbooks.tistory.com/11",
+    "printed": "2024-03",
+    "reference": "https://www.hyundaimotorgroup.com/ko/amp/CONT0000000000101367",
+    "pages": {
+      "sportage_nq5_base": [
+        4
+      ],
+      "sportage_nq5_gravity": [
+        5
+      ],
+      "sportage_nq5_anniversary": [
+        6
+      ],
+      "sportage_nq5_nqhev": [
+        16
+      ]
+    },
+    "variantSources": {
+      "sportage_nq5_nqhev": {
+        "catalog": "https://carbooks.tistory.com/11",
+        "printed": "2024-03",
+        "pages": [
+          16
+        ]
+      }
+    }
+  },
+  {
+    "model": "sorento_mq4old",
+    "edition": "쏘렌토 MQ4 · 초기 로고",
+    "catalog": "https://www.kia.com/content/dam/kwcms/kr/ko/files/JUM/catalog/catalog_sorento.pdf",
+    "printed": "2020-07",
+    "reference": "https://update.kia.com/KR/KO/updateNoticeView/software-version",
+    "pages": {
+      "sorento_mq4old_mq0d": [
+        4
+      ],
+      "sorento_mq4old_mq0h": [
+        4
+      ]
+    },
+    "variantSources": {
+      "sorento_mq4old_mq0d": {
+        "catalog": "https://carbooks.tistory.com/152",
+        "pages": [
+          4
+        ]
+      }
+    }
+  },
+  {
+    "model": "staria_us4",
+    "edition": "스타리아 US4 초기형 · 2025년 11월 국내 카탈로그",
+    "catalog": "https://www.hyundai.com/contents/repn-car/catalog/staria-catalog.pdf",
+    "printed": "2025-11",
+    "reference": "https://www.hyundaimotorgroup.com/ko/news/hyundai-motor-company-the-new-staria-launch",
+    "pages": {
+      "staria_us4_tourer": [
+        32
+      ],
+      "staria_us4_lounge": [
+        28
+      ],
+      "staria_us4_hybrid": [
+        28
+      ],
+      "staria_us4_limousine": [
+        19
+      ],
+      "staria_us4_camper": [
+        23
+      ]
+    },
+    "variantSources": {
+      "staria_us4_limousine": {
+        "catalog": "https://www.hyundai.com/contents/repn-car/catalog/staria-lounge-catalog.pdf",
+        "pages": [
+          19
+        ]
+      },
+      "staria_us4_camper": {
+        "catalog": "https://www.hyundai.com/contents/repn-car/catalog/staria-lounge-catalog.pdf",
+        "pages": [
+          23
+        ]
+      },
+      "staria_us4_lounge": {
+        "catalog": "https://www.hyundai.com/contents/repn-car/catalog/staria-lounge-catalog.pdf",
+        "pages": [
+          28
+        ]
+      }
+    }
+  },
+  {
+    "model": "k8_gl3",
+    "edition": "2024 K8 GL3 초기형",
+    "catalog": "https://carbooks.tistory.com/5",
+    "printed": "2024-03",
+    "reference": "https://www.hyundaimotorgroup.com/ko/news/CONT0000000000158627",
+    "pages": {
+      "k8_gl3_gas35": [
+        4
+      ],
+      "k8_gl3_hybrid": [
+        15
+      ],
+      "k8_gl3_gas25": [
+        6
+      ]
+    },
+    "variantSources": {
+      "k8_gl3_gas25": {
+        "catalog": "https://carbooks.tistory.com/5",
+        "printed": "2024-03",
+        "pages": [
+          6
+        ]
+      }
+    }
+  },
+  {
+    "model": "sorento_mq4",
+    "edition": "2023 쏘렌토 MQ4 초기형",
+    "catalog": "https://carbooks.tistory.com/154",
+    "printed": "2022-09",
+    "reference": "https://update.kia.com/KR/KO/updateNoticeView/software-version",
+    "pages": {
+      "sorento_mq4_diesel": [
+        4
+      ],
+      "sorento_mq4_hybrid": [
+        13
+      ],
+      "sorento_mq4_gravity": [
+        17
+      ],
+      "sorento_mq4_hevgravity": [
+        17
+      ]
+    },
+    "variantSources": {
+      "sorento_mq4_hevgravity": {
+        "catalog": "https://carbooks.tistory.com/154",
+        "printed": "2022-09",
+        "pages": [
+          17
+        ]
+      }
+    }
+  }
+]
