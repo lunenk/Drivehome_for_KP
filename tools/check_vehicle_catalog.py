@@ -1,10 +1,31 @@
 """차종표, 설치 식별자, 메뉴 및 실제 WebP 리소스의 관계를 검사한다."""
 import json
+import hashlib
 from pathlib import Path
 from struct import unpack_from
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / 'docs/vehicle-catalog'
+
+
+def check_image_reviews(folder, evidence):
+    review_bytes = (evidence / 'review-status.json').read_bytes()
+    review = json.loads(review_bytes)
+    expected = {**review.get('reviewedWallpaperSha256', {}), **review['approvedWallpaperSha256']}
+    corrections = json.loads((evidence / 'corrections-20261204.json').read_text(encoding='utf-8'))
+    assert hashlib.sha256(review_bytes.replace(b'\r\n', b'\n')).hexdigest() == corrections['originalApprovalRecordLfSha256'], '원본 승인 기록 변경'
+    seen = set()
+    for item in corrections['images']:
+        key = item['id']
+        assert key in expected and key not in seen, '알 수 없거나 중복된 교정 ID: ' + key
+        seen.add(key)
+        assert item['originalSha256'] == expected[key], '교정 원본 불일치: ' + key
+        expected[key] = item['correctedSha256']
+        thumb = folder / ('wallpaper_' + key + '_thumb.webp')
+        assert hashlib.sha256(thumb.read_bytes()).hexdigest() == item['thumbnailSha256'], '교정 썸네일 불일치: ' + key
+    for key, digest in expected.items():
+        image = folder / ('wallpaper_' + key + '.webp')
+        assert hashlib.sha256(image.read_bytes()).hexdigest() == digest, '검수 이미지 불일치: ' + key
 
 
 def dimensions(file):
@@ -84,7 +105,8 @@ def check():
             missing.append(code)
         else:
             assert models[mapped[code]] == row['brand'], row
-    print(f"차종 {len(models)}개, 차량 배경 {len(owners)}장, 공식 펌웨어 행 {len(rows)-len(missing)}/{len(rows)} 연결")
+    check_image_reviews(folder, EVIDENCE)
+    print(f"차종 {len(models)}개, 차량 배경 {len(owners)}장, 공식 펌웨어 행 {len(rows)-len(missing)}/{len(rows)} 연결 · 승인/교정 해시 일치")
     return sorted(set(missing))
 
 

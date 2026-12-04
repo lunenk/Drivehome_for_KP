@@ -1,0 +1,412 @@
+{
+  "date": "2026-12-04",
+  "tool": "built-in ImageGen",
+  "status": "corrections-authorized-for-release",
+  "originalApprovalRecordSha256": "5c60c957e624b539ffb6b6124da0d9c313fd154eea44830b46c516d81e3d2695",
+  "originalApprovalRecordLfSha256": "30a8da2da2d12abffe34580a809042f8a186d42a03314b1d818393a148380a84",
+  "originalApprovalRecordUnchanged": true,
+  "note": "2026-12-04 사용자의 배경 작업 완료·현재 버전 병합·릴리즈 지시에 따른 교정. 기존 435장 승인 기록은 변경하지 않으며, 각 교정본에 대한 개별 사용자 시각 승인을 주장하지 않음.",
+  "images": [
+    {
+      "id": "dl3_2023_gas_a",
+      "originalSha256": "00166b23c8fdd9e6537852c8484eb9180ba0c7e37759a563ffc7e16580028c33",
+      "correctedSha256": "ad8bc1c8a3db9ed30151ef6fa00d02a0c40c59ca51d6feca95d043fe0cfa5d1a",
+      "thumbnailSha256": "b8bed68569bd9c8f5511a6f1ad1eb5ca82e7c773c7810702676d850489a161c0",
+      "generated": "dl3_2023_gas_a.png",
+      "generatedSha256": "d69b71c68382b1feff79c37811499bb65da3b7693a73976ab3fd6998020bfad9"
+    },
+    {
+      "id": "dl3_2023_gas_b",
+      "originalSha256": "c603d9b89dfb6e7454b7608be7eddc7798f378d84d55f9465e3137cbdf6d7f69",
+      "correctedSha256": "302d604bd9eb76a4deef241654aaa32d81ccabe02f14e71952fb63c238cf48c4",
+      "thumbnailSha256": "2e27bc344401402238a483b8b37ab0a5f691b98c98fe4b84c4d6bda0a628eee9",
+      "generated": "dl3_2023_gas_b.png",
+      "generatedSha256": "c44ad88d0c23e24962ea65263792c132e71b2fb4a260565a59cf03a21bb580f0"
+    },
+    {
+      "id": "dl3_2023_gas_c",
+      "originalSha256": "d88d86e43ac5c42006115d5698318588fad8ca73bed64335bc9fe5283ceb8f3a",
+      "correctedSha256": "453ab24007382191d62dcb6ea23b9ce8f4685b019364186bbb37a64c52f0055e",
+      "thumbnailSha256": "ca954308c4f3d1c1d3fc57dc673dff0fa98211c3ccad6036ed319b6a2aa4f666",
+      "generated": "dl3_2023_gas_c.png",
+      "generatedSha256": "71d14afe77901831e214137c6f44375fbd0d33a5558a5681b1da2963662f5a8d"
+    },
+    {
+      "id": "dl3_2023_hev_a",
+      "originalSha256": "9779df3efe06f010777664a7fd9da153f5bae7d9cd52065f473d6986d5910f85",
+      "correctedSha256": "4e48fa9b31bfce522885874f7a824008fcd3da1d358cb01372660d1a0f02b3e3",
+      "thumbnailSha256": "4b0f86292abc92e25440af496adf91ec3343010a6bfa9e3eeddc1f2f6685f402",
+      "generated": "dl3_2023_hev_a-v2.png",
+      "generatedSha256": "7d971032af122c45b2d2f7c212afcb058e5f334cacda2081bdeecde4f1c9ca66"
+    },
+    {
+      "id": "dl3_2023_hev_b",
+      "originalSha256": "3be689e2de2860140ec26c3df260495812f92ffe6e8f64c4a364be8d7658d15b",
+      "correctedSha256": "2dcb2ed1cea0408e170c90889288efbec358ae889a3c67795c63a2f34ebc3201",
+      "thumbnailSha256": "b80e58a2197acfcefca6e57ebf6efbade259ef37de72bdb5b6ab1456e44a1c3c",
+      "generated": "dl3_2023_hev_b-v2.png",
+      "generatedSha256": "714f65f05178a845a31ea980fcbdd4f220237804ff12fe30f1c796b182f3fc30"
+    },
+    {
+      "id": "dl3_2023_hev_c",
+      "originalSha256": "667686e45832c932de0f7b7d4e185d7302f49b7c81a1d6cd6cf41f42bd9d3242",
+      "correctedSha256": "c162b6d1333219024dc85026e706ac1a3510f78da3de2187c6e94afedeac5005",
+      "thumbnailSha256": "1deb1ab07a9953daef705bb2163dda7af2714de12c6010fbe827737c4580d641",
+      "generated": "dl3_2023_hev_c-v2.png",
+      "generatedSha256": "06acbec1c46e559c6fa7f367729cab89364afd70dbc4ec4b87eaf7b1bc9e1802"
+    },
+    {
+      "id": "dl3_2023_turbo_a",
+      "originalSha256": "059d3de3a2a77a6e47c0f494d4a7bd52da40b0a91538dbd1c435949559daf92a",
+      "correctedSha256": "eb1f501124ae2920bfafe94c0ad88262ddc77b1e2a9ab72e1ecc5d55d06b2174",
+      "thumbnailSha256": "6fad58a4e4f50d9c6a72cda40e379428542713d8b5186e8999bae281153d6f45",
+      "generated": "dl3_2023_turbo_a.png",
+      "generatedSha256": "bba93f7ee93453142c314c635dd56eb79b325cc40f623058cdec9d0b05d8d559"
+    },
+    {
+      "id": "dl3_2023_turbo_b",
+      "originalSha256": "f91c6b20680c9fb447f5885e9856f0f051effb9fcc124c3fef6f8e013f81c260",
+      "correctedSha256": "934f8ac8d8a3619281f8f1136987d0083a495c5c5e9aa263281e11f4df9ee60b",
+      "thumbnailSha256": "92890e96e6282d460db9a79e8be29763dd9111773a169eb89587e7419ffa2c84",
+      "generated": "dl3_2023_turbo_b.png",
+      "generatedSha256": "ce2888f17529dad58ef1dbb2b7ff594b0a196c32b5732ec6e00e0ef491309456"
+    },
+    {
+      "id": "dl3_2023_turbo_c",
+      "originalSha256": "642e1e3506e1a9ff2c199d367086c74c8c11ed4c45d066663e88ddbe28efd8c2",
+      "correctedSha256": "cbbfd8bec560a174b92ef0e2e0a47de7c15d876331cbabfd49fcbe64a2ff20cb",
+      "thumbnailSha256": "66a172361113065a04ede0b549956dcf694fb028bc05da4b5549be2b926ac79b",
+      "generated": "dl3_2023_turbo_c.png",
+      "generatedSha256": "f65a237a0872e7bc888f096ce478373775cd5da3f2b55cef8d14e9c417b5b869"
+    },
+    {
+      "id": "palisade_lx2pe_black_a",
+      "originalSha256": "1fb2974859676be7434c6a001192a3be133135b35d6c9a0640b9f740fb7ab4c2",
+      "correctedSha256": "51cfa9ec69b5c5b7d6b35331311cc9108e6d1db1eb6acd8729e8921b1917c067",
+      "thumbnailSha256": "ef8616c3e1f4bc8df0dab0c24d3e472c9454f1f0f99c6a3c323ac6fe1a6eac25",
+      "generated": "palisade_lx2pe_black_a-v2.png",
+      "generatedSha256": "8f0c9c7f1fcae61fa153e3b6c353695bca5376ca9d41fa43d9b263439d3948b7"
+    },
+    {
+      "id": "palisade_lx2pe_black_b",
+      "originalSha256": "57a8d2d886b9f9011d9c128dc3b1b8a9b45d048b8b0c487091111be4a69ef190",
+      "correctedSha256": "6df61ee1ef847a88bf062785d35065c751a288c6a2a7ab0c6e9fe5ede8d2ff8c",
+      "thumbnailSha256": "fa6d46d1491a1218af2ba274f68f928543be4fe968412e1f42d1431fb19c5930",
+      "generated": "palisade_lx2pe_black_b.png",
+      "generatedSha256": "0beb538c0cb262e9151a1a0d82d764b30d9fcc5163c6a6be2800627109c61620"
+    },
+    {
+      "id": "palisade_lx2pe_black_c",
+      "originalSha256": "7406318d77ea4bfe7d2d88fdacb997029d68df53a48bfaf178c9f1224fc03a0e",
+      "correctedSha256": "5ccf7e2a4be2fb12bb3580dad9651b00a509228c2d1e09b06b6007a6f501a9da",
+      "thumbnailSha256": "8e23ba044e347ceeb10a3f4f43e641af84baa8dc8fc544436aea6fb71b583195",
+      "generated": "palisade_lx2pe_black_c.png",
+      "generatedSha256": "08bcb60e415705d57188aaf058303c3376d250bfed785613d4563505cda2f02f"
+    },
+    {
+      "id": "avante_cn7_cnh_a",
+      "originalSha256": "8effd01b8292674960a495dcb3813bd7b86a852650086bf7a96512061c339774",
+      "correctedSha256": "4b382b9fa569002060bcbefd36fa523dce7e4fab5015b3b2ce4b9d8acdc78a34",
+      "thumbnailSha256": "1ea2d788964af3b56d7a9568c9a55f3ed4ff88efde972e4beb532238367ed93d",
+      "generated": "avante_cn7_cnh_a.png",
+      "generatedSha256": "c340ec4c3e681159ae3b3392c739d6112b794535f7319715baad96c04d548246"
+    },
+    {
+      "id": "avante_cn7_cnh_b",
+      "originalSha256": "a9f7a0b149968ba2d8f267f91c65df1de12a77c182086f6ca26bf906f7ac2426",
+      "correctedSha256": "05cc16713e095b573b6d88e668d0cfa235b20850d4a6adebc17e2dbe3937ef69",
+      "thumbnailSha256": "61c99654b420b25f1a110156cb47bb75bdaae7a3c1462fa881f2965d500c4300",
+      "generated": "avante_cn7_cnh_b.png",
+      "generatedSha256": "efcd4b7338873227048a6b2f75a05dabb458203e2542bfd7dd89c351c471ca4f"
+    },
+    {
+      "id": "avante_cn7_cnh_c",
+      "originalSha256": "bf91d69b79dfbf95c15d0cac043b99435341d064eca5fd69089d772c62b04458",
+      "correctedSha256": "9e31624f601e4b7ce3610099d674aded3c51309c0b0fd12faf7ab2ca12a420fc",
+      "thumbnailSha256": "4ce0d3cc261d4104bf9bc3d9adce3c4049f1fe18fcfcab01372df8347e662e3e",
+      "generated": "avante_cn7_cnh_c.png",
+      "generatedSha256": "a4bdbf609d6335faa89361bd399f42861da38c2893a230a7dc4f38e710d4bd8d"
+    },
+    {
+      "id": "ioniq6_ce_exclusive_plus_a",
+      "originalSha256": "abf87605eedd41c0ab32bb33fb3f0eccf7814c74fb03e3cfe65e82f9e5784ff6",
+      "correctedSha256": "8a827f4081c2a05bc952c523e06edddd90bfa895106f9474672d9f2ddad356ae",
+      "thumbnailSha256": "a2e675c87b8f9f7baa23645873c72b8f94c5d26cd03436295c7636ed87592e55",
+      "generated": "ioniq6_ce_exclusive_plus_a.png",
+      "generatedSha256": "5f4b31bd9bbecf49f22eb28c6e0e31f71b7c9ad2667007ea047186989a6b6e5e"
+    },
+    {
+      "id": "ioniq6_ce_exclusive_plus_b",
+      "originalSha256": "f3120edc662101cb433d6d4595e247dd15b387e3842e2f6f451a4d8ebe53e9e8",
+      "correctedSha256": "16d37d7a14345a3f5da434729e065bdf0f8274a10ab8736d1931b0893cf4f6dc",
+      "thumbnailSha256": "dfdc8e62d497ac694b24854b7715449a0a32659563bf04a4ea04c563d5143b57",
+      "generated": "ioniq6_ce_exclusive_plus_b.png",
+      "generatedSha256": "03e542d642cc11f36b875564331e2485f7bc82fdab623113b04f5ac7b466319c"
+    },
+    {
+      "id": "ioniq6_ce_exclusive_plus_c",
+      "originalSha256": "dab8c13b794dbe91e2b8bb3292a6fbd7d1cc98ab67d7f542c3e17ba1f4377686",
+      "correctedSha256": "c0e443ebdee1b45e2cda101670bd454be809257188bdd685089fb102eb6a3e03",
+      "thumbnailSha256": "5b9070880f6a2a610336bd0a11025f71ecba95d13fa540588f38744e5cd3e1fd",
+      "generated": "ioniq6_ce_exclusive_plus_c.png",
+      "generatedSha256": "101ecac7c90d19bb7a2f7e5ea6bfd02d6aee7282d18a1be9ad8886491f497108"
+    },
+    {
+      "id": "ioniq_ae_aepn_a",
+      "originalSha256": "81e20d0216810e77461fafce79cae52367b5c9fe9b0b14025434e0d4c9c5755d",
+      "correctedSha256": "e2357ecd41ebccb8eb36dd1af5cefd654c9b6d7f13b263dd19932e3f3f8e6157",
+      "thumbnailSha256": "8732d2608320729702bc5abda0933c1acd45699eaa114daa90e389d41866018f",
+      "generated": "ioniq_ae_aepn_a-v3.png",
+      "generatedSha256": "f089843f20e632342209a9d4c974f2655a35e135ee6fc259eca9cc68d8b65b19"
+    },
+    {
+      "id": "ioniq_ae_aepn_b",
+      "originalSha256": "6df4447933d6496e79696350699127da1588487e2f2522161b2a199b695445da",
+      "correctedSha256": "e125bcdd05f28d88a21c10d4de0ab006db439c32b640ea5235213c7d468675a4",
+      "thumbnailSha256": "7ebfd2c8f1071a5d8316c391d682e7df2dac3cb215b23ae2c132446ad14b0d02",
+      "generated": "ioniq_ae_aepn_b-v3.png",
+      "generatedSha256": "29ec5d34f1ff7b6c98000eb1aa719005a163e147f2dcdf7655f8024b2c0cfc3f"
+    },
+    {
+      "id": "ioniq_ae_aepn_c",
+      "originalSha256": "f85b29d84b9c7dcc882d1a2d139c6c66891523f09e3326277b74fb39c957c897",
+      "correctedSha256": "583a215866769ddb878cbff2d60e6e2e18691aee3722921292f23a7a8c6e9695",
+      "thumbnailSha256": "8d8bf9a972813e4c64b6165d9e8631bd6c9dcf82e99774de268a9f99c0545373",
+      "generated": "ioniq_ae_aepn_c-v3.png",
+      "generatedSha256": "f64e9dc0faaecda2d52b38d42a6e0a482abca887116a7081f97b8d81d9ed7286"
+    },
+    {
+      "id": "ioniq_ae_hevn_a",
+      "originalSha256": "bd7d67c28e3c46e520e180f2b0bcfdcaafc9f217ba4a4d54f1d22eb3da564b68",
+      "correctedSha256": "9977d37d14f39b0df72e4cda9cbf789e5649e62c004dd72d71501bb3a62fa691",
+      "thumbnailSha256": "8424330951faecff8bf63e3549bacfbafbc398b83774e1edf4610b674bd1c464",
+      "generated": "ioniq_ae_hevn_a-v2.png",
+      "generatedSha256": "e176d2652c7575c2eee36251527474c013fdf95350a74f0752bc536cd2252b6a"
+    },
+    {
+      "id": "ioniq_ae_hevn_b",
+      "originalSha256": "553a0615fc17f316b31ea5f7d4983e9654064592774a7f082e56a225366a4c4b",
+      "correctedSha256": "021c24e65589a37493a184798f0543b072ec237dfd6b902ed466a3a7023aa391",
+      "thumbnailSha256": "4e79edea0c2a870f0e95414a75b6c39ff5cdb14c3310596d9776d7046eaf2102",
+      "generated": "ioniq_ae_hevn_b-v2.png",
+      "generatedSha256": "dfbe5c429142b56a837a1ab30392254841b44846110a8972231bee89416547c7"
+    },
+    {
+      "id": "ioniq_ae_hevn_c",
+      "originalSha256": "48e96e2f6b6e2523b4b03494be1ec77a67c938d83059105465920bfe3896f673",
+      "correctedSha256": "d2a360d8e4dbe0248976327093a4bf51c2c16ec12506f1fe59d271db78cb0a4d",
+      "thumbnailSha256": "6b34ac921c06c9aceb5f5db992c5fa2f98df95ed57eb64efb13568daa4206dfc",
+      "generated": "ioniq_ae_hevn_c-v2.png",
+      "generatedSha256": "0f8b40bd02bbff90c6796e29cc7d36252acd2fbdc8969c83af76863d87d5ee0a"
+    },
+    {
+      "id": "k8_gl3_hybrid_a",
+      "originalSha256": "a5d960471dd031e9b7573aeaac41f4023c983f8e12f8c7e51358b77b6e046b9c",
+      "correctedSha256": "a626d77c4cbe0e0f316067940b240a4f155f1cdc9093a9e7da708cb1f9cdfa54",
+      "thumbnailSha256": "95d314ca351f607e78a4e44577912fad415c1728dcbb550b2943ec6b8e49a428",
+      "generated": "k8_gl3_hybrid_a-v2.png",
+      "generatedSha256": "c28b36f5b6d12c0e553b4dfe961b1e234d1af0d10f8538d608b515c76eb26fa6"
+    },
+    {
+      "id": "k8_gl3_hybrid_b",
+      "originalSha256": "d933248ef19311ee067a3db0fdd5225dd6953b28fe9ca0b4dd3745041ee2c5e1",
+      "correctedSha256": "2e23ee8d6ea598f0a7628502411e0be94bb55c3ba3675019e2006e776f31d356",
+      "thumbnailSha256": "4a231cd5de9eab515b582235ab3af8244482d52b3bb1f3915716148c078ed855",
+      "generated": "k8_gl3_hybrid_b-v2.png",
+      "generatedSha256": "ea4b4c68546dde7d5d0de28e3d9d497bd119d509562ae8a2ac5c3d4a54ab85af"
+    },
+    {
+      "id": "k8_gl3_hybrid_c",
+      "originalSha256": "76cf94b35745b90c095d291197f729033562733d1e99da9c7cf36f0537db2351",
+      "correctedSha256": "7585414701d883d347c8902ba978d060352cb4240c617fe68ab22b69a071521c",
+      "thumbnailSha256": "dca92ee8393161295295bb6eb896f25d97a9487c1ebe974081995ec2cc7072b9",
+      "generated": "k8_gl3_hybrid_c-v2.png",
+      "generatedSha256": "62d1180f7d65c211921ebb45061a537374964706746deb782f7dc3897c63be73"
+    },
+    {
+      "id": "niro_de_ev_a",
+      "originalSha256": "8fa5c6e1cd550df1228b70938643ed8a4fbf60f69f45bc575df608d3897471c8",
+      "correctedSha256": "123f7063ae2185dcb8d9d702eb167a89f78117f1e83e4bb587cc0a928737504e",
+      "thumbnailSha256": "c50bcf3ff857c5baf72fe278cc1327d797c18943090c73153f08af110aadc973",
+      "generated": "niro_de_ev_a-v2.png",
+      "generatedSha256": "81587eb5c2666efdb456b0812755c7f2c022f4faf54cd9595a1aeb46af626ba8"
+    },
+    {
+      "id": "niro_de_ev_b",
+      "originalSha256": "03b20e0d1e72aeaa43581d80c58b9ce75813a1b94ba53becd112cccbf62e1dcb",
+      "correctedSha256": "cf37078fcaf3b8d97b044d964f129f65cee0480384e4ad1cd148f31b42b602cd",
+      "thumbnailSha256": "44d749cd4c79adfc6edb9fd4b1011035f9ef448edcf3a61d7aaf44b77eab2137",
+      "generated": "niro_de_ev_b.png",
+      "generatedSha256": "9c56bc81c9bf30dc26fc54cfcdc6ddaa5074ba5db2f81b9744352e6fc31acdcc"
+    },
+    {
+      "id": "niro_de_ev_c",
+      "originalSha256": "55ba21aef330ad3b8d68136e452cf055b6582b095e8f197ec917e732773c734c",
+      "correctedSha256": "f677dbe8cb9a5d4a5aec1e5ad52d0fa90fc65aa12400fc5a3aa853551f622675",
+      "thumbnailSha256": "c2d854648ff54de3df98e084b1bc1f9f8bc7a243f54f5da60b6e50ab3cc5e3d2",
+      "generated": "niro_de_ev_c.png",
+      "generatedSha256": "958f13cff196cec7962eb765b8a9f1594d96c4797aff9215d12347acaa430d71"
+    },
+    {
+      "id": "ray_tampe2_ev_a",
+      "originalSha256": "98b4d5fe241caa3ca4cbe39626d8a23fb090476299b979968102084351ca61b2",
+      "correctedSha256": "8e33de3399393acc65c6d75634d5dcdaa1a93efa8794ed88b7c7b4d1dd7cf17e",
+      "thumbnailSha256": "46b5179050dd15ef82c695263680d73668eed0621259aa080c918bda48f3f85f",
+      "generated": "ray_tampe2_ev_a.png",
+      "generatedSha256": "c041c946e7e38d868987a393065c9428fd24e1e6ffadf5154bf80c02063b7aed"
+    },
+    {
+      "id": "ray_tampe2_ev_b",
+      "originalSha256": "5c60b3095e52582a00672fd0aa735d7218f2b9639db165b1453fb7f18b494fec",
+      "correctedSha256": "fe0459d09242b4cae37f2f01e7657c3550ba7a533b3b3d22d2c4e6b7079afdfe",
+      "thumbnailSha256": "f180db56b8ce1b3110bc1039a250c4a5c76fd2cdea5e738bcc98dc44c36c121e",
+      "generated": "ray_tampe2_ev_b.png",
+      "generatedSha256": "ba9ac301dff038a56584a6dd91b5f35d0836ea07fe080fd42d6e938dc5475b8e"
+    },
+    {
+      "id": "ray_tampe2_ev_c",
+      "originalSha256": "c495a4b88c1f762fbdde44ec414b45daee5e3db17f927b1b9762a7e8a287dea3",
+      "correctedSha256": "be08f41ace0145118e54d100ca809f118ee8c5ed31c424c9eedcf0e906fcde03",
+      "thumbnailSha256": "5b21bad73325a756ad9b731634ea549536bb5b1d8da06566abb36c6be2031ecb",
+      "generated": "ray_tampe2_ev_c-v2.png",
+      "generatedSha256": "0a23b9dfaf3042921570480f7221e07dd8829405fc4d5ce5902890a3c7d25f16"
+    },
+    {
+      "id": "ray_tampe2_gas_a",
+      "originalSha256": "4d5119b5d7de879128ab2ac3ab7effe046e2b0a8a8aeb87c3ff978aca537a95c",
+      "correctedSha256": "4cfadf7a89052eb1600a29b86164cbd5bd6a0afc34fab77a020713306be1a889",
+      "thumbnailSha256": "19e964270fc29a8a11071d9f63017badc7eadd3f84d77d2eba22856ff451fbae",
+      "generated": "ray_tampe2_gas_a.png",
+      "generatedSha256": "fc86ee00ae2dd34198843d4f2b92513c1b26c0568d4c349f78e3c6e09f99d15f"
+    },
+    {
+      "id": "ray_tampe2_gas_b",
+      "originalSha256": "3c912a1adb00ef8df84ae8a83b1dcc776eccd23b850355c334ef6465b114eeb5",
+      "correctedSha256": "553ad11b6cc9a7ba818fae55beb93edd4c7e293ca02e4d55cdb785545324854b",
+      "thumbnailSha256": "dfe8451ba89308f949930259eaf376f38d19e58dd607925d336d3df9402451b4",
+      "generated": "ray_tampe2_gas_b-v2.png",
+      "generatedSha256": "68f281b60e37bd959d8c22e2ce1b16a6dd44368d573bd6b1b3f1712486317c9f"
+    },
+    {
+      "id": "ray_tampe2_gas_c",
+      "originalSha256": "e762848e251de892af369b8e912d5098e0023a9045c186d04ab3d45b116f9616",
+      "correctedSha256": "b1f3912cd179130442921d3880da2ee6759360b916a164ef84e7438482523cd6",
+      "thumbnailSha256": "ba07b354a94b18c09acd962aaedc7d1ddaf1a024f33a2c4207873f5a059f2765",
+      "generated": "ray_tampe2_gas_c.png",
+      "generatedSha256": "039e0d751a596aa22bb72341e9237759172874db9ce71372e68baa4fbd61d8ac"
+    },
+    {
+      "id": "sorento_mq4_diesel_a",
+      "originalSha256": "06c02cd8350fe28e3c5a0c7eb2457167b8e0e440c367327333bed33680b26770",
+      "correctedSha256": "cd5880b813e6deb0ae5f1d5e8759beb33cb4d19c10cb48d97a71215ef675b8cc",
+      "thumbnailSha256": "25142ebf75994419b80c1205dd7b1b111d49a55a03878e7ab37b525190f6874a",
+      "generated": "sorento_mq4_diesel_a-v3.png",
+      "generatedSha256": "48581ec59d89b17b559f6a38328e4382537379d31f2df91b536f999ffc096fed"
+    },
+    {
+      "id": "sportage_nq5_nqhev_a",
+      "originalSha256": "3a2a09c1fb35481942361f5741022e272bc96315e5d6dc966b6cd46562e15623",
+      "correctedSha256": "fc7ed2a2ac895eb74ad26970d22d4ac03f683a411259b9cfbd45524aa4d1f3c8",
+      "thumbnailSha256": "d8df014fe53f5bb094c209b4766939ea2b4aad3905dbc748b89fb34ab7370dcf",
+      "generated": "sportage_nq5_nqhev_a.png",
+      "generatedSha256": "397094c230281cf09ced50fdc3f521bff44f80c6598a7259542ff7918a6839bf"
+    },
+    {
+      "id": "sportage_nq5_nqhev_c",
+      "originalSha256": "f0738c4cfbcb9791792d77aa689616257ba8152bf6b71981e680cd21cc05787a",
+      "correctedSha256": "811bad0a674fa00215fc1b327b894d665b876a90f033bae82fda853c717b37ed",
+      "thumbnailSha256": "237d7f0ae7a805cfab9856a599fd2658c1ab2d7a181063319280246a3b751a48",
+      "generated": "sportage_nq5_nqhev_c.png",
+      "generatedSha256": "2c5c2a4463c2d38a8301b8242eedc539581bc6e2bc227bcd606584a46414e5d7"
+    },
+    {
+      "id": "staria_us4_camper_a",
+      "originalSha256": "fe34862f464efabebca12a3d541c7edd100047bbb7b48f7114ad4194d20670f8",
+      "correctedSha256": "63e33b0db3f5189c7cb61f9c8daad2058434dd6cafbeea6416a0e02a7d56cb63",
+      "thumbnailSha256": "c2092285a29a28c3eeb3d2be869953e04dd293dde87aa53f7b54c9d3bf30bea3",
+      "generated": "staria_us4_camper_a-v2.png",
+      "generatedSha256": "3467d00a6f8d3063544f7d077788c06373e50df1ac021b7a929ea93e903e1a8a"
+    },
+    {
+      "id": "staria_us4_camper_b",
+      "originalSha256": "818f046a6e673536b1ac962c0ac91dea8273c12b277f4a5e4da6fe95cab9bec9",
+      "correctedSha256": "474ed3b1f38231c36ace695fa7520130a42b5abafab3314bb2f9680147438c21",
+      "thumbnailSha256": "ab2e6a8d4a23655a6aba971bd1f562ecbd5534abb605d3b82e88b4ae25c59309",
+      "generated": "staria_us4_camper_b-v3.png",
+      "generatedSha256": "34c2562faa303315c486048ebc73f1a6482e8f409c25b9258a21e141302f4192"
+    },
+    {
+      "id": "stinger_ckold_ckold33_a",
+      "originalSha256": "52cf5d7cea1dc536717daf145c5ed0c202af6a0e4da31fce238b0c9dc9d30e8e",
+      "correctedSha256": "6b32e9fbdfe3c3eaad5d21461bde3682c4d0fa13893aca04286c2011e43f42ff",
+      "thumbnailSha256": "10150a914199ba5c60708f9e060fa4fbbdae8b8a1356ac38dba63297f9261987",
+      "generated": "stinger_ckold_ckold33_a-v2.png",
+      "generatedSha256": "fa24fd4acf243667927c0fcc7f708c526868d48015e0b55b305589e8400b9d15"
+    },
+    {
+      "id": "stinger_ckold_ckold33_b",
+      "originalSha256": "c1c01b28928d1fc5a0f75998a512d98b7ff24c927231cee47f573aab8d09bbb1",
+      "correctedSha256": "1274881c4a9b8d0949f3afbed7c1ac63320cb8f8ae4f09787fecd40d6c80763e",
+      "thumbnailSha256": "dac5c4d8766fd3da1104a3a5f70dbbc54fee35248cd4772732e88baee30ad7c3",
+      "generated": "stinger_ckold_ckold33_b.png",
+      "generatedSha256": "d15dc9cfa39d3733b719dc40e27321ba7f06be383c9c6b061987b1964dfba3ed"
+    },
+    {
+      "id": "stinger_ckold_ckold33_c",
+      "originalSha256": "fb3ca728928465fc765e775b26a4780178537cccb8924016811fbc7482588e8c",
+      "correctedSha256": "09255807b4acbb0b983ac5b8e05d3e5ba13af1c2b3e54498e8bbd0ab0d12493a",
+      "thumbnailSha256": "f5a6bad0ce44bb3748b6a4f5a42f5c267e011cabc8dd4f3f820c0fd6df66c31c",
+      "generated": "stinger_ckold_ckold33_c.png",
+      "generatedSha256": "48946e99f864f4898f0d3b974270420029d0cf9eba78501ae567dc0a471b6bea"
+    },
+    {
+      "id": "stinger_ckpe_gt_a",
+      "originalSha256": "42d58dad6bba8b41d6b868f29d7acc4b1c483c994991dc585ab5dbb3f77e475b",
+      "correctedSha256": "0a600ba35c82423e7ca7f1ee818b8bf30ed1b5a94b88458abb318229064e61dd",
+      "thumbnailSha256": "5ea4e6cf44f480c2d99d559f24555960aee5cd95c32556bb7014d5aa7f5e6e3d",
+      "generated": "stinger_ckpe_gt_a.png",
+      "generatedSha256": "5b36ce210d911f77a541687c4cdad5e79e35ef5df39f6331bbb695f9f92a4bfd"
+    },
+    {
+      "id": "stinger_ckpe_gt_b",
+      "originalSha256": "6cf43554c37698093441214035a68c4935ca5c405d177f0682e3b9159ad94767",
+      "correctedSha256": "820b3c904020e5cb18fa93cae04a0288380f78e3c9be956575d74c660261ce85",
+      "thumbnailSha256": "23d00986a97b6e45a797d42a9d10c0284b06763fbead5b5627b2729b8f1c88bf",
+      "generated": "stinger_ckpe_gt_b.png",
+      "generatedSha256": "ce56cbc331081741b96675023c64fc6e291fb276f72478c9f5c6e2eb1cc133c4"
+    },
+    {
+      "id": "stinger_ckpe_gt_c",
+      "originalSha256": "d53e27b76dea954856d7f0391e7fd68d5feb213741e2293e5b9219959fc614d6",
+      "correctedSha256": "9b7b09488b1c89659a3f4cd54af6e3fd2d726cccb5dc2734f3adb0301c7fe925",
+      "thumbnailSha256": "3daef60299d3e59bcf9d8b91630bea052d79a6d7e9f5c6e8bc32637801365581",
+      "generated": "stinger_ckpe_gt_c.png",
+      "generatedSha256": "357097f4f9c72b19498f86733c01a80b331cbbb3e12908cf0f8a8c9214944f2a"
+    },
+    {
+      "id": "stinger_ckpe_tribute_a",
+      "originalSha256": "f20d6a69151734e785fa23e9976a0a13b026815369d21f557c41eeda9e579a55",
+      "correctedSha256": "6ff662bdf69d7114f6c57c1307d154c866827061c05e19af235cdaa7fd0653b3",
+      "thumbnailSha256": "7bb8678c91bcd47a89a4eb14a2522059ae4c8b6a5c947590d98d1ffeefd4f153",
+      "generated": "stinger_ckpe_tribute_a.png",
+      "generatedSha256": "cf1e60c8e1da31a97eabceb66b18839031f24c69d6503bf441a751752f06eec0"
+    },
+    {
+      "id": "stinger_ckpe_tribute_b",
+      "originalSha256": "3c03f1dd6909b857d087aec366ff97862ae49f0f24d64930c1e1c6bd9b4db4da",
+      "correctedSha256": "560af48f967700f335964bbf18faa5c35bc4bb39602c112c8b6adf2fdb01bd47",
+      "thumbnailSha256": "0a4d9bc1d44c26fcaf1cca895eb76f799033b1b132d55c175d4481cf78c0c31f",
+      "generated": "stinger_ckpe_tribute_b.png",
+      "generatedSha256": "645eee32175ddecf67fa167fb63b95eba1ee12c9bfad837e686bbe096d2b9604"
+    },
+    {
+      "id": "stinger_ckpe_tribute_c",
+      "originalSha256": "38aa826f4c18160b26f8611e55980a16ec1f24e498dd346fd117529d9b9f0e18",
+      "correctedSha256": "d0632f050b17f83a4279b73980c9c0b4f55533d2fb73539c116fe22c56606afb",
+      "thumbnailSha256": "e305f79f09ecbb72f90008375d057254a6ab7078be156440ab144268d0470ddf",
+      "generated": "stinger_ckpe_tribute_c.png",
+      "generatedSha256": "3a9e24d25f346df2284e8a8121eaea335e88a503bb5cc0f69828226527364b51"
+    }
+  ],
+  "review": "Claude Opus 5.5 높음: 전체 후보 선별, 공식 자료 및 일부 생성본 검토. 사용량 제한 이후 나머지 최종본은 Codex가 공식 자료와 시각 대조."
+}
