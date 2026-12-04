@@ -8,9 +8,9 @@
 | --- | --- |
 | Drivehome | lunenk/DL3-DriveHome v1.1.0-beta.8, `4bf56637dcb596989c0bebe1a4f72f41601f4d15` |
 | Korea Projection | StopDragon/korea-projection v1.8.2, `8ac5bee` |
-| KP용 표시 버전 | 1.1.0 |
-| APK / NEMESIS package-version | 1.1.0 / 1.1.0 |
-| APK versionCode | 30 |
+| KP용 표시 버전 | 1.1.1 |
+| APK / NEMESIS package-version | 1.1.1 / 1.1.1 |
+| APK versionCode | 31 |
 | 앱 / 패키지 ID | kr.drive.home (기존 설정과 업데이트 경로 유지) |
 | APK 인증서 SHA-256 | 2851e9bb4e82b5aea7aec30a0c0078efa55d2c67ae88f28e708630cc6c55f018 |
 

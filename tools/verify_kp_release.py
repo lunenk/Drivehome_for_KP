@@ -14,6 +14,8 @@ CERT = '2851e9bb4e82b5aea7aec30a0c0078efa55d2c67ae88f28e708630cc6c55f018'
 
 
 def main():
+    from check_vehicle_catalog import check
+    assert not check()
     for line in (RELEASE / 'SHA256SUMS').read_text().splitlines():
         digest, name = line.split()
         assert hashlib.sha256((RELEASE / name).read_bytes()).hexdigest() == digest, name
@@ -49,7 +51,7 @@ def main():
         assert 'SHA-256 digest: ' + CERT in cert
         assert 'Verified using v1 scheme (JAR signing): true' in cert
         badging = subprocess.check_output([str(build_tools / 'aapt'), 'dump', 'badging', str(path)], text=True, encoding='utf-8')
-        assert "versionCode='30'" in badging and "versionName='" + VERSION + "'" in badging
+        assert "versionCode='31'" in badging and "versionName='" + VERSION + "'" in badging
         assert "sdkVersion:'19'" in badging
     with zipfile.ZipFile(io.BytesIO(apk)) as z:
         assert z.read('assets/kp-status.sh') == (ROOT / 'android-launcher/assets/kp-status.sh').read_bytes()

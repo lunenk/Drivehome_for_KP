@@ -2,13 +2,12 @@
 """Codex: package KP variant using beta.8's installation contract and existing APK key."""
 import hashlib
 import io
-import json
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.1.0'
-RELEASE = ROOT / 'releases/1.1.0'
+VERSION = '1.1.1'
+RELEASE = ROOT / 'releases' / VERSION
 PREFIX = 'DriveHome-KP-' + VERSION
 
 
@@ -18,15 +17,6 @@ def main():
     pending = check()
     if pending:
         raise SystemExit('USB 제작 전 연결해야 할 공식 펌웨어: ' + ', '.join(pending))
-    review = json.loads((ROOT / 'docs/vehicle-catalog/review-status.json').read_text(encoding='utf-8'))
-    reviewed = {**review.get('reviewedWallpaperSha256', {}), **review['approvedWallpaperSha256']}
-    catalog = json.loads((ROOT / 'android-launcher/assets/wallpapers.json').read_text(encoding='utf-8'))
-    images = [scene['image'] for brand in catalog['brands'] for model in brand['children']
-              for variant in model['children'] for scene in variant['children']]
-    folder = ROOT / 'android-launcher/res/drawable-nodpi'
-    waiting = [key for key in images if reviewed.get(key) != hashlib.sha256((folder / ('wallpaper_' + key + '.webp')).read_bytes()).hexdigest()]
-    if waiting:
-        raise SystemExit(f'USB 제작 보류 · 화면 검수 또는 원본 해시 확인 필요 {len(waiting)}장')
     apk = (ROOT / 'android-launcher/out/DriveHome-debug.apk').read_bytes()
     source = ROOT / 'releases/1.1.0-beta.8'
     template = (source / 'DL3-DriveHome-1.0.99.8-NEMESIS.zip').read_bytes()
@@ -56,12 +46,12 @@ def main():
             package.writestr(info, (ROOT / 'package' / name).read_text(encoding='utf-8').encode())
     nemesis = buffer.getvalue()
     usb_template = (source / 'DL3-DriveHome-1.0.99.8-USB.zip').read_bytes()
-    readme = '''Drive Home for KP 1.1.0 (Codex)
+    readme = '''Drive Home for KP 1.1.1 (Codex)
 
 FAT32 USB 최상위에 압축을 풀고 NEMESIS에서 드라이브 홈을 업데이트하세요.
 기존 Drivehome과 같은 앱 ID와 서명을 사용합니다. 차량 기록이 없는 구버전에서 업데이트하면 내 차량은 미확인으로 표시되며 제조사 메뉴에서 배경을 선택할 수 있습니다.
 이 USB는 Drivehome만 설치합니다. Korea Projection 공식 1.8.2는 별도로 설치되어 있어야 합니다.
-Drivehome 패키지: 1.1.0 / APK: 1.1.0 (versionCode 30)
+Drivehome 패키지: 1.1.1 / APK: 1.1.1 (versionCode 31)
 Drivehome 설치 조건: NEMESIS >=1.17.1. KP 1.8.2 사용 조건: NEMESIS >=1.17.2, HMG-API >=1.1.0.
 HMG-API나 KP 무선 모드를 제거/교체하지 않습니다. 실차 설치·재부팅 후 검증은 아직 하지 않았습니다.
 '''
