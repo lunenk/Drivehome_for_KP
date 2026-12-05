@@ -41,7 +41,7 @@ jobs:
         run: |
           python3 tools/check_vehicle_catalog.py
           python3 tests/wallpaper_review_test.py
-          python3 tests/vehicle_install_test.py
+          TEST_SHELL=$(command -v mksh) python3 tests/vehicle_install_test.py
       - name: Compile sources without creating any signing key
         run: |
           PLATFORM_JAR="$ANDROID_HOME/platforms/android-19/android.jar" BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0" BUILD_UNSIGNED=1 bash android-launcher/build.sh

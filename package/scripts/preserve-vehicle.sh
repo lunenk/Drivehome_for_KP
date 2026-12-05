@@ -20,7 +20,7 @@ if [ -f vehicle ] && [ -f "$stage/scripts/identify-vehicle.sh" ]; then
     fi
     if [ -n "$saved" ]; then
         IFS= read -r seed < vehicle
-        printf '%s\n%s\n' "$seed" "$saved" > "$stage/vehicle"
+        { echo "$seed"; echo "$saved"; } > "$stage/vehicle"
     else
         cp vehicle "$stage/vehicle"
     fi

@@ -24,5 +24,6 @@ if [ "$existing" = 0 ]; then
             ;;
     esac
 fi
-printf '%s\n' "$selection" > vehicle.tmp
+# Catalog IDs contain no echo options or escape sequences; stock mksh has no printf.
+echo "$selection" > vehicle.tmp
 mv vehicle.tmp vehicle
