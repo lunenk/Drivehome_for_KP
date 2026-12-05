@@ -51,7 +51,7 @@ def main():
         assert 'SHA-256 digest: ' + CERT in cert
         assert 'Verified using v1 scheme (JAR signing): true' in cert
         badging = subprocess.check_output([str(build_tools / 'aapt'), 'dump', 'badging', str(path)], text=True, encoding='utf-8')
-        assert "versionCode='31'" in badging and "versionName='" + VERSION + "'" in badging
+        assert "versionCode='32'" in badging and "versionName='" + VERSION + "'" in badging
         assert "sdkVersion:'19'" in badging
     with zipfile.ZipFile(io.BytesIO(apk)) as z:
         assert z.read('assets/kp-status.sh') == (ROOT / 'android-launcher/assets/kp-status.sh').read_bytes()

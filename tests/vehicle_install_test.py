@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SHELL = shutil.which('sh') or 'C:/Program Files/Git/bin/sh.exe'
+SHELL = os.environ.get('TEST_SHELL') or shutil.which('sh') or 'C:/Program Files/Git/bin/sh.exe'
 
 
 def main():
@@ -33,6 +33,8 @@ def main():
         env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ['PATH'],
                    TEST_ROOT=root.as_posix(), TEST_PRODUCT='DL3HEV22.KOR.0000.V039.001.260902')
         def run(hook, cwd):
+            # Android 4.4 mksh has no printf builtin or stock printf executable.
+            hook = 'printf() { echo "printf: not found" >&2; return 127; };\n' + hook
             subprocess.run([str(shell), '-c', hook], cwd=cwd, env=env, check=True)
         def reads():
             return len(calls.read_text().splitlines())

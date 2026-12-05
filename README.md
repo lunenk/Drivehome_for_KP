@@ -2,13 +2,15 @@
 
 Korea Projection **1.8.2**용 드라이브 홈입니다. 기존 [DL3-DriveHome 1.1.0-beta.8](https://github.com/lunenk/DL3-DriveHome/tree/v1.1.0-beta.8)의 화면과 기능을 가져와, KP 동글 상태 표시·안전 안내 재시도·실험실 성능 모니터를 추가했습니다. 작업: Codex.
 
-현재 버전: **1.1.1**. APK와 NEMESIS 패키지 버전은 **1.1.1**, APK versionCode는 **31**입니다. **실차 설치, 재부팅, 화면 닫힘과 터치 동작은 아직 확인하지 않았습니다.**
+현재 버전: **1.1.2**. APK와 NEMESIS 패키지 버전은 **1.1.2**, APK versionCode는 **32**입니다. **실차 설치, 재부팅, 화면 닫힘과 터치 동작은 아직 확인하지 않았습니다.**
 
 1.1.1은 후면 34장을 전면으로 교체하고 DL3 블랙핏 등 외관 오류를 포함해 총 50장과 썸네일을 교정했습니다. [교정 내역](docs/vehicle-catalog/CORRECTIONS-20261204.md)과 원본 승인 기록을 별도로 보존합니다. 앱 실행 코드와 KP/AP 동작은 1.1.0과 같습니다.
 
+1.1.2는 Android 4.4 셸에 없는 `printf` 호출로 설치가 `rc=127`로 실패하던 문제를 수정합니다. 차량 식별·배경 보존 훅에 적용하며, 1.1.1의 배경과 앱 기능을 유지합니다.
+
 ## 설치
 
-[서명된 단독 USB](releases/1.1.1/DriveHome-KP-1.1.1-USB.zip)를 FAT32 USB 최상위에 풀고 NEMESIS에서 드라이브 홈을 업데이트합니다. [SHA256SUMS](releases/1.1.1/SHA256SUMS)로 파일을 확인할 수 있습니다.
+[서명된 단독 USB](releases/1.1.2/DriveHome-KP-1.1.2-USB.zip)를 FAT32 USB 최상위에 풀고 NEMESIS에서 드라이브 홈을 업데이트합니다. [SHA256SUMS](releases/1.1.2/SHA256SUMS)로 파일을 확인할 수 있습니다.
 
 - 이 USB에는 **Drivehome만** 들어 있습니다. [Korea Projection 공식 1.8.2](https://github.com/StopDragon/korea-projection/releases/tag/v1.8.2)는 별도로 설치해야 합니다.
 - Drivehome 설치 조건은 기존대로 **NEMESIS 1.17.1 이상**입니다. KP 1.8.2를 함께 쓰려면 **NEMESIS 1.17.2 이상, HMG-API 1.1.0 이상**이 필요합니다.

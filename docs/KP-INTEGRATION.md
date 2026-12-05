@@ -1,6 +1,6 @@
 # KP용 Drivehome 구현 및 검증 기록
 
-작업: Codex, 2026-12-04 KST.
+작업: Codex, 2026-12-05 KST.
 
 ## 기준과 버전
 
@@ -8,9 +8,9 @@
 | --- | --- |
 | Drivehome | lunenk/DL3-DriveHome v1.1.0-beta.8, `4bf56637dcb596989c0bebe1a4f72f41601f4d15` |
 | Korea Projection | StopDragon/korea-projection v1.8.2, `8ac5bee` |
-| KP용 표시 버전 | 1.1.1 |
-| APK / NEMESIS package-version | 1.1.1 / 1.1.1 |
-| APK versionCode | 31 |
+| KP용 표시 버전 | 1.1.2 |
+| APK / NEMESIS package-version | 1.1.2 / 1.1.2 |
+| APK versionCode | 32 |
 | 앱 / 패키지 ID | kr.drive.home (기존 설정과 업데이트 경로 유지) |
 | APK 인증서 SHA-256 | 2851e9bb4e82b5aea7aec30a0c0078efa55d2c67ae88f28e708630cc6c55f018 |
 
@@ -68,3 +68,13 @@ BUILD_TOOLS=/path/to/build-tools/35.0.0 python3 tools/verify_kp_release.py
 6. 주행 중 사용자가 선택한 라디오를 Drivehome이 자동 전환하지 않는지 확인.
 
 구현 완료, 서명 배포물 생성, GitHub 릴리스 게시, 실차 확인은 서로 구분한다. 이 작업은 릴리스 게시나 main 자동 머지를 하지 않는다.
+
+## 1.1.2 설치 오류 재현 (2026-12-05, Codex)
+
+차량 사진의 `identify-vehicle.sh` / `preinstall failed rc=127`와 같은 실패를 Android 4.4.2 ARM 게스트에서 재현했다. AOSP 셸과 Palisade 펌웨어 mksh 모두 `printf: not found`를 반환한다. NEMESIS 1.17.2의 `run_script()`는 `/system/bin/sh`로 훅을 실행한다. 두 훅의 `printf`를 제한된 카탈로그 ID에 대한 `echo`로 바꾸었다.
+
+- 펌웨어 mksh SHA256: `fd474037e5ae14aa95cf35b4503872d863b9e03141604f46cb470da4d65a61a3`.
+- 원본 식별·보존 훅 각각 127 실패, 수정본 K5/팰리세이드 매핑·미지원 차종·선택 배경 보존·재실행·구버전 미확인 처리 성공. 차량 속성은 테스트에서 주입했다.
+- 호스트 설치 수명 테스트 108개 공식 펌웨어 행 통과. CI에서도 mksh를 사용하고 `printf` 사용을 실패시키도록 회귀 조건을 추가했다.
+- 타 차종 K5 표시 원인은 미확정이다. KP 코드의 기본값은 `horizon`/미확인이고, DL3판 `Wallpaper.vehicleSelection()`은 `k5_dl3`를 반환한다. 실제 설치본·차종·속성을 확인하기 전에는 매핑이나 보존 정책을 바꾸지 않았다.
+- 이미 설치된 구버전의 제거 훅 실패는 새 버전 훅으로 소급 수정되지 않는다. 이번 사진은 새 패키지의 사전 설치 실패이며, 실차 재설치는 별도 확인이 필요하다.
